@@ -1,0 +1,85 @@
+nohup: ignoring input
+/home/saksham/projects/age-guesser/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1007: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+===============================================================================================
+                    QPSO & QUANTUM SWARM HARDWARE PROFILER
+===============================================================================================
+Target Samples : 300
+Batch Size     : 128
+Device         : cuda (NVIDIA L40S)
+TF32 TensorCore: ENABLED
+Torch Compile  : ENABLED
+Loaded 300 benchmark images across classes: ['adult', 'child']
+
+⚡ Compiling ViT with torch.compile(dynamic=True)...
+✅ Model loaded and ready.
+
+🔥 Warming up execution pipeline...
+✅ Warmup complete. Starting micro-benchmarking...
+
+
+-----------------------------------------------------------------------------------------------
+📊 PROFILING: Hybrid_Delta [Hybrid QPSO + Batched Gradient Nudge] on 300 images
+-----------------------------------------------------------------------------------------------
+⏱️ Total Engine Time  : 1055.21s | Speed: 0.28 img/sec
+🔥 ViT Forward Passes : 774.50s (73.4% of total runtime)
+⚡ Swarm Math & Jumps : 279.81s (26.5% of total runtime)
+📉 Gradient Backprop  : 224.09s (21.2% of total runtime)
+💾 CPU Disk I/O       : 0.51s (0.0% of total runtime)
+🧠 Peak GPU Memory    : 22.81 GB Allocated / 30.41 GB Reserved
+
+-----------------------------------------------------------------------------------------------
+📊 PROFILING: Laughlin_QPSO [Quantum Wavepacket Laughlin QPSO] on 300 images
+-----------------------------------------------------------------------------------------------
+⏱️ Total Engine Time  : 431.49s | Speed: 0.70 img/sec
+🔥 ViT Forward Passes : 371.89s (86.2% of total runtime)
+⚡ Swarm Math & Jumps : 58.79s (13.6% of total runtime)
+🌊 Laughlin CDF Table : 13.89s (3.2% of total runtime)
+💾 CPU Disk I/O       : 0.49s (0.1% of total runtime)
+🧠 Peak GPU Memory    : 26.21 GB Allocated / 33.26 GB Reserved
+
+-----------------------------------------------------------------------------------------------
+📊 PROFILING: Laughlin_DE_EDA [Quantum Swarm + Differential Evolution] on 300 images
+-----------------------------------------------------------------------------------------------
+⏱️ Total Engine Time  : 450.27s | Speed: 0.67 img/sec
+🔥 ViT Forward Passes : 397.15s (88.2% of total runtime)
+⚡ Swarm Math & Jumps : 52.32s (11.6% of total runtime)
+🌊 Laughlin CDF Table : 7.16s (1.6% of total runtime)
+💾 CPU Disk I/O       : 0.50s (0.1% of total runtime)
+🧠 Peak GPU Memory    : 28.00 GB Allocated / 34.45 GB Reserved
+
+-----------------------------------------------------------------------------------------------
+📊 PROFILING: Bandit_Physics [Multi-Physics Adaptive Bandit Swarm] on 300 images
+-----------------------------------------------------------------------------------------------
+⏱️ Total Engine Time  : 458.11s | Speed: 0.65 img/sec
+🔥 ViT Forward Passes : 398.39s (87.0% of total runtime)
+⚡ Swarm Math & Jumps : 58.90s (12.9% of total runtime)
+🌊 Laughlin CDF Table : 9.31s (2.0% of total runtime)
+💾 CPU Disk I/O       : 0.50s (0.1% of total runtime)
+🧠 Peak GPU Memory    : 27.65 GB Allocated / 34.71 GB Reserved
+
+-----------------------------------------------------------------------------------------------
+📊 PROFILING: Vanilla_QPSO [Classical Delta-Potential Well Swarm] on 300 images
+-----------------------------------------------------------------------------------------------
+⏱️ Total Engine Time  : 625.00s | Speed: 0.48 img/sec
+🔥 ViT Forward Passes : 569.33s (91.1% of total runtime)
+⚡ Swarm Math & Jumps : 54.85s (8.8% of total runtime)
+💾 CPU Disk I/O       : 0.51s (0.1% of total runtime)
+🧠 Peak GPU Memory    : 20.47 GB Allocated / 34.71 GB Reserved
+
+==============================================================================================================
+                                   FINAL BOTTLENECK DIAGNOSTIC REPORT
+==============================================================================================================
+         Engine  Total_Time_s  Speed_img_sec  ViT_Forward_ms  ViT_Forward_%  Swarm_Math_ms  Swarm_Math_%  Laughlin_CDF_ms  Laughlin_CDF_%  Grad_Backprop_ms  Grad_Backprop_%  Disk_IO_ms  Disk_IO_%  Peak_VRAM_Alloc_GB  Peak_VRAM_Reserved_GB
+   Hybrid_Delta       1055.21           0.28        774504.9           73.4       279812.1          26.5              0.0             0.0          224089.5             21.2       512.7        0.0               22.81                  30.41
+  Laughlin_QPSO        431.49           0.70        371893.6           86.2        58789.2          13.6          13885.6             3.2               0.0              0.0       494.6        0.1               26.21                  33.26
+Laughlin_DE_EDA        450.27           0.67        397151.1           88.2        52319.8          11.6           7160.4             1.6               0.0              0.0       496.0        0.1               28.00                  34.45
+ Bandit_Physics        458.11           0.65        398389.3           87.0        58901.1          12.9           9310.9             2.0               0.0              0.0       504.3        0.1               27.65                  34.71
+   Vanilla_QPSO        625.00           0.48        569331.5           91.1        54847.1           8.8              0.0             0.0               0.0              0.0       510.2        0.1               20.47                  34.71
+==============================================================================================================
+
+
+✅ Profiling Complete.
+📁 Summary saved to profiling_summary.txt
+📁 Raw CSV metrics saved to profiling_metrics.csv

@@ -1,0 +1,21 @@
+% Table 1: Main Adversarial Benchmark on ViT-B/16
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Adversarial Robustness Evaluation on Vision Transformer (ViT-B/16).} Comparison of quantum swarms, physics-informed priors, and gradient attacks across 20,000 stratified samples. Wilson 95\% confidence intervals reported.}
+\label{tab:vit_benchmark_results}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Adversarial Engine} & \textbf{Overall ASR (\%)} & \textbf{Balanced Acc (\%)} & \textbf{Adult ASR (\%)} & \textbf{Child ASR (\%)} & \textbf{Mean Queries} & \textbf{$L_\infty$ ($\times 10^{-2}$)} \\
+\midrule
+Laughlin\_QPSO & 81.9\pm0.5 & 18.1 & 75.0 & 88.8 & 2955 & 8.00 \\
+Laughlin\_DE\_EDA & 80.2\pm0.6 & 19.8 & 72.8 & 87.5 & 2484 & 8.00 \\
+Bandit\_Physics & 78.1\pm0.6 & 21.9 & 70.3 & 85.9 & 2766 & 8.01 \\
+Vanilla\_QPSO & 19.4\pm0.5 & 80.4 & 6.8 & 32.1 & 4920 & 8.00 \\
+Hybrid\_Delta & 18.6\pm0.5 & 81.2 & 6.3 & 31.0 & 4950 & 8.00 \\
+SUSY & 100.0\pm0.0 & 0.0 & 100.0 & 100.0 & 100 & 8.01 \\
+FGSM\_PGD & 99.7\pm0.1 & 0.3 & 100.0 & 99.3 & 20 & 3.00 \\
+Exceptional\_Poly\_Game & 100.0\pm0.0 & 0.0 & 100.0 & 100.0 & 100 & 6.80 \\
+\bottomrule
+\end{tabular}
+\end{table*}

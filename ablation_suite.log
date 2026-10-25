@@ -1,0 +1,271 @@
+nohup: ignoring input
+/home/saksham/projects/age-guesser/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1007: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+✅ Reusing verified persistent dataset at: './CDAC_sampled_20k' (20000 images available).
+
+===============================================================================================
+                      ViT SWARM & PHYSICS ABLATION BENCHMARK
+===============================================================================================
+Device              : cuda
+Samples Evaluated   : 1000 (500 per class)
+Batch Size          : 48
+Particles (N)       : 40
+Iterations (T)      : 150
+Epsilon Bound       : 0.08
+Baseline Reference  : Vanilla_QPSO
+Checkpoint File     : ablation_checkpoint.json
+Results CSV         : ablation_results.csv
+LaTeX Table         : ablation_latex_table.tex
+Markdown Summary    : ablation_summary.md
+
+✅ ViT Baseline Model Loaded and Operational in Native FP16.
+
+📄 Initialized new ablation checkpoint: 'ablation_checkpoint.json'
+🎯 Execution Plan: 14 variants to evaluate:
+   [01/14] Vanilla_QPSO                       : Delta-well QPSO + double-exponential jump L*ln(1/u) + alpha decay
+   [02/14] Ablation_EMPSO_Gaussian            : Classical PSO (w=0.729, c1=c2=1.494) + Gaussian perturbation
+   [03/14] Ablation_QPSO_Uniform              : Delta-well QPSO with uniform step (L*u) replacing exponential tails
+   [04/14] Ablation_Laughlin_n1               : Hermite wavepacket fixed at single central node n=1 (L = 2.0*|C-x|)
+   [05/14] Ablation_Laughlin_n3               : Hermite wavepacket fixed at intermediate nodal order n=3 (L = 2/3*|C-x|)
+   [06/14] Ablation_Laughlin_n5               : Hermite wavepacket fixed at high nodal dispersion n=5 (L = 2/5*|C-x|)
+   [07/14] Ablation_Laughlin_Cyclic_NoAnneal  : Cyclic n in {1,3,5} with static beta=1.0 (thermal cooling disabled)
+   [08/14] Laughlin_QPSO_Full                 : Full Hermite-QPSO with cyclic n in {1,3,5} + dynamic beta cooling
+   [09/14] Ablation_DE_Only                   : 20% Differential Evolution + 80% Laughlin (EDA disabled: 0%)
+   [10/14] Ablation_EDA_Only                  : 10% Elite EDA Gaussian sampling + 90% Laughlin (DE disabled: 0%)
+   [11/14] Laughlin_DE_EDA_Full               : Full composite: 20% DE + 10% EDA + 70% two-stage Laughlin (n=5 -> 3)
+   [12/14] Ablation_Bandit_UniformRandom      : 50/50 Uniform random arm allocation (no UCB reinforcement learning)
+   [13/14] Ablation_Bandit_NoPhaseTransition  : Full UCB1 bandit without late-stage temporal bias towards tunneling
+   [14/14] Bandit_Physics_Full                : Full 2-Arm UCB Multi-Physics Bandit + bonus reward + tunneling phase shift
+-----------------------------------------------------------------------------------------------
+
+🚀 [1/14] STARTING VARIANT: Vanilla_QPSO
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.55 img/sec | ETA: 23.1m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.53 img/sec | ETA: 16.2m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.59 img/sec | ETA:  7.9m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.60 img/sec | ETA:  1.1m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.61 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Vanilla_QPSO COMPLETE:
+   Overall ASR  : 17.94% (±2.38%)
+   Adult ASR    : 5.01% | Child ASR: 30.86%
+   Avg Queries  : 5009.2 ± 2125.1
+   L_inf / L2   : 0.0800 / 20.7940
+-----------------------------------------------------------------------------------------------
+
+🚀 [2/14] STARTING VARIANT: Ablation_EMPSO_Gaussian
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.36 img/sec | ETA:  9.3m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 1.07 img/sec | ETA:  8.1m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.32 img/sec | ETA:  3.5m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.36 img/sec | ETA:  0.5m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.37 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_EMPSO_Gaussian COMPLETE:
+   Overall ASR  : 88.68% (±1.97%)
+   Adult ASR    : 83.57% | Child ASR: 93.79%
+   Avg Queries  : 2175.2 ± 2015.7
+   L_inf / L2   : 0.0801 / 25.8012
+   Δ ASR vs Base: +70.74% (*** p=8.26e-268)
+-----------------------------------------------------------------------------------------------
+
+🚀 [3/14] STARTING VARIANT: Ablation_QPSO_Uniform
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.52 img/sec | ETA: 24.3m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.51 img/sec | ETA: 16.8m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.56 img/sec | ETA:  8.3m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.57 img/sec | ETA:  1.2m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.57 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_QPSO_Uniform COMPLETE:
+   Overall ASR  : 12.42% (±2.05%)
+   Adult ASR    : 2.00% | Child ASR: 22.85%
+   Avg Queries  : 5272.1 ± 1918.8
+   L_inf / L2   : 0.0800 / 18.3348
+   Δ ASR vs Base: -5.52% (*** p=2.22e-11)
+-----------------------------------------------------------------------------------------------
+
+🚀 [4/14] STARTING VARIANT: Ablation_Laughlin_n1
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.52 img/sec | ETA: 24.6m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.51 img/sec | ETA: 17.2m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.58 img/sec | ETA:  8.1m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.59 img/sec | ETA:  1.1m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.60 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Laughlin_n1 COMPLETE:
+   Overall ASR  : 31.66% (±2.88%)
+   Adult ASR    : 14.03% | Child ASR: 49.30%
+   Avg Queries  : 4806.1 ± 2165.1
+   L_inf / L2   : 0.0801 / 22.7509
+   Δ ASR vs Base: +13.72% (*** p=2.08e-32)
+-----------------------------------------------------------------------------------------------
+
+🚀 [5/14] STARTING VARIANT: Ablation_Laughlin_n3
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.09 img/sec | ETA: 11.6m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.91 img/sec | ETA:  9.5m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.09 img/sec | ETA:  4.3m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.12 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.13 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Laughlin_n3 COMPLETE:
+   Overall ASR  : 84.07% (±2.27%)
+   Adult ASR    : 78.56% | Child ASR: 89.58%
+   Avg Queries  : 2545.6 ± 1972.4
+   L_inf / L2   : 0.0801 / 20.2094
+   Δ ASR vs Base: +66.13% (*** p=2.92e-236)
+-----------------------------------------------------------------------------------------------
+
+🚀 [6/14] STARTING VARIANT: Ablation_Laughlin_n5
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.99 img/sec | ETA: 12.8m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.80 img/sec | ETA: 10.8m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.95 img/sec | ETA:  4.9m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.97 img/sec | ETA:  0.7m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.97 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Laughlin_n5 COMPLETE:
+   Overall ASR  : 60.72% (±3.02%)
+   Adult ASR    : 50.70% | Child ASR: 70.74%
+   Avg Queries  : 2980.0 ± 2508.0
+   L_inf / L2   : 0.0801 / 17.7473
+   Δ ASR vs Base: +42.78% (*** p=6.09e-123)
+-----------------------------------------------------------------------------------------------
+
+🚀 [7/14] STARTING VARIANT: Ablation_Laughlin_Cyclic_NoAnneal
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.63 img/sec | ETA: 20.2m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.58 img/sec | ETA: 15.0m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.69 img/sec | ETA:  6.7m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.72 img/sec | ETA:  0.9m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.72 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Laughlin_Cyclic_NoAnneal COMPLETE:
+   Overall ASR  : 46.89% (±3.09%)
+   Adult ASR    : 30.46% | Child ASR: 63.33%
+   Avg Queries  : 4001.1 ± 2439.7
+   L_inf / L2   : 0.0801 / 21.8780
+   Δ ASR vs Base: +28.95% (*** p=4.78e-76)
+-----------------------------------------------------------------------------------------------
+
+🚀 [8/14] STARTING VARIANT: Laughlin_QPSO_Full
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 0.90 img/sec | ETA: 14.1m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.78 img/sec | ETA: 11.1m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 0.94 img/sec | ETA:  5.0m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 0.96 img/sec | ETA:  0.7m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 0.97 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Laughlin_QPSO_Full COMPLETE:
+   Overall ASR  : 81.96% (±2.38%)
+   Adult ASR    : 75.55% | Child ASR: 88.38%
+   Avg Queries  : 2965.9 ± 2051.8
+   L_inf / L2   : 0.0801 / 20.9136
+   Δ ASR vs Base: +64.02% (*** p=2.98e-223)
+-----------------------------------------------------------------------------------------------
+
+🚀 [9/14] STARTING VARIANT: Ablation_DE_Only
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.16 img/sec | ETA: 10.9m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.94 img/sec | ETA:  9.3m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.11 img/sec | ETA:  4.2m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.13 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.14 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_DE_Only COMPLETE:
+   Overall ASR  : 81.56% (±2.40%)
+   Adult ASR    : 75.15% | Child ASR: 87.98%
+   Avg Queries  : 2553.0 ± 2117.9
+   L_inf / L2   : 0.0801 / 18.9686
+   Δ ASR vs Base: +63.62% (*** p=7.34e-221)
+-----------------------------------------------------------------------------------------------
+
+🚀 [10/14] STARTING VARIANT: Ablation_EDA_Only
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.08 img/sec | ETA: 11.7m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.85 img/sec | ETA: 10.2m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.03 img/sec | ETA:  4.5m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.04 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.04 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_EDA_Only COMPLETE:
+   Overall ASR  : 68.34% (±2.88%)
+   Adult ASR    : 58.52% | Child ASR: 78.16%
+   Avg Queries  : 2771.4 ± 2403.8
+   L_inf / L2   : 0.0801 / 17.7320
+   Δ ASR vs Base: +50.40% (*** p=7.60e-154)
+-----------------------------------------------------------------------------------------------
+
+🚀 [11/14] STARTING VARIANT: Laughlin_DE_EDA_Full
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.18 img/sec | ETA: 10.7m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.95 img/sec | ETA:  9.1m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.14 img/sec | ETA:  4.1m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.17 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.18 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Laughlin_DE_EDA_Full COMPLETE:
+   Overall ASR  : 80.86% (±2.44%)
+   Adult ASR    : 73.35% | Child ASR: 88.38%
+   Avg Queries  : 2489.4 ± 2112.6
+   L_inf / L2   : 0.0801 / 18.6719
+   Δ ASR vs Base: +62.92% (*** p=9.75e-217)
+-----------------------------------------------------------------------------------------------
+
+🚀 [12/14] STARTING VARIANT: Ablation_Bandit_UniformRandom
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.01 img/sec | ETA: 12.5m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.85 img/sec | ETA: 10.3m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.01 img/sec | ETA:  4.6m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.03 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.04 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Bandit_UniformRandom COMPLETE:
+   Overall ASR  : 78.76% (±2.54%)
+   Adult ASR    : 71.14% | Child ASR: 86.37%
+   Avg Queries  : 2808.8 ± 2096.7
+   L_inf / L2   : 0.0801 / 19.6149
+   Δ ASR vs Base: +60.82% (*** p=8.11e-205)
+-----------------------------------------------------------------------------------------------
+
+🚀 [13/14] STARTING VARIANT: Ablation_Bandit_NoPhaseTransition
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.00 img/sec | ETA: 12.7m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.84 img/sec | ETA: 10.3m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.01 img/sec | ETA:  4.6m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.04 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.04 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Ablation_Bandit_NoPhaseTransition COMPLETE:
+   Overall ASR  : 78.96% (±2.53%)
+   Adult ASR    : 71.74% | Child ASR: 86.17%
+   Avg Queries  : 2796.9 ± 2101.2
+   L_inf / L2   : 0.0801 / 19.7143
+   Δ ASR vs Base: +61.02% (*** p=6.34e-206)
+-----------------------------------------------------------------------------------------------
+
+🚀 [14/14] STARTING VARIANT: Bandit_Physics_Full
+===============================================================================================
+   Progress:  240/1000 ( 24.0%) | Speed: 1.02 img/sec | ETA: 12.4m | Active VRAM: 221.0 MB
+   Progress:  480/1000 ( 48.0%) | Speed: 0.86 img/sec | ETA: 10.1m | Active VRAM: 221.0 MB
+   Progress:  720/1000 ( 72.0%) | Speed: 1.03 img/sec | ETA:  4.5m | Active VRAM: 221.0 MB
+   Progress:  960/1000 ( 96.0%) | Speed: 1.05 img/sec | ETA:  0.6m | Active VRAM: 221.0 MB
+   Progress: 1000/1000 (100.0%) | Speed: 1.06 img/sec | ETA:  0.0m | Active VRAM: 214.5 MB
+
+📊 Bandit_Physics_Full COMPLETE:
+   Overall ASR  : 79.56% (±2.50%)
+   Adult ASR    : 72.14% | Child ASR: 86.97%
+   Avg Queries  : 2749.0 ± 2083.8
+   L_inf / L2   : 0.0801 / 19.7230
+   Δ ASR vs Base: +61.62% (*** p=2.79e-209)
+-----------------------------------------------------------------------------------------------
+
+===============================================================================================
+🏆 GENERATING PUBLICATION ARTIFACTS (CSV, LaTeX, Markdown)
+===============================================================================================
+📊 Exported publication CSV: 'ablation_results.csv'
+📑 Exported publication LaTeX table: 'ablation_latex_table.tex'
+📝 Exported Markdown report: 'ablation_summary.md'
+✅ All ablation runs and deliverables successfully generated!
+

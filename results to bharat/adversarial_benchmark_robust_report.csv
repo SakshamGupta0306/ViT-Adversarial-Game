@@ -1,0 +1,7 @@
+Engine,Robust_Model,N_Images,Clean_Accuracy_%,Adversarial_Accuracy_%,Classification_Error_%,ASR_%,t_statistic,p_value
+FGSM_PGD,robust_fgsm_pgd.pth,3000,50.00%,50.00%,50.00%,0.00%,nan,nan
+Vanilla_QPSO,robust_vanilla_qpso.pth,3000,100.00%,98.23%,1.77%,1.77%,7.3441,2.6566e-13
+Laughlin_QPSO,robust_laughlin_qpso.pth,3000,98.90%,28.63%,71.37%,71.37%,80.0757,0.0000e+00
+Laughlin_DE_EDA,robust_laughlin_de_eda.pth,3000,99.97%,64.63%,35.37%,35.33%,40.4800,3.1947e-286
+Hybrid_Delta,robust_hybrid_delta.pth,3000,50.00%,50.00%,50.00%,0.00%,nan,nan
+Bandit_Physics,robust_bandit_physics.pth,3000,99.67%,18.07%,81.93%,81.93%,112.8471,0.0000e+00

@@ -1,0 +1,10 @@
+engine,hamiltonian,game,adv_acc,clean_acc,loss_delta,lyapunov_rate,composite
+Bandit_Physics,TwoMode,Stackelberg,0.995,1.0,0.0568,-0.0,0.7094
+Exceptional_Poly_Game,BHM_MeanField,Nash,1.0,1.0,0.8216,-0.0007,0.8644
+Exceptional_X1,Entanglement,Lyapunov,0.5,1.0,0.4007,-0.0002,0.5802
+FGSM_PGD,TwoMode,Lyapunov,0.5,0.5,0.7614,-0.0039,0.5027
+Hybrid_Delta,TwoMode,MultiAgent_Comp,0.5,0.5,-1.1964,-0.0008,0.3501
+Laughlin_DE_EDA,BHM_MeanField,MultiAgent_Comp,1.0,1.0,0.0431,-0.0,0.7086
+Laughlin_QPSO,TwoMode,MultiAgent_Coop,1.0,1.0,-0.0119,0.0,0.7
+SUSY,Entanglement,Nash,0.965,1.0,0.9693,-0.0034,0.8802
+Vanilla_QPSO,Entanglement,ALS_QPSO,1.0,1.0,0.2055,-0.0,0.7411

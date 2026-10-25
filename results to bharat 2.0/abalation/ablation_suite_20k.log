@@ -1,0 +1,1377 @@
+nohup: ignoring input
+/home/saksham/projects/age-guesser/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1007: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+✅ Reusing verified persistent dataset at: './CDAC_sampled_20k' (20000 images available).
+
+===============================================================================================
+                      ViT SWARM & PHYSICS ABLATION BENCHMARK
+===============================================================================================
+Device              : cuda
+Samples Evaluated   : 20000 (10000 per class)
+Batch Size          : 48
+Particles (N)       : 40
+Iterations (T)      : 150
+Epsilon Bound       : 0.08
+Baseline Reference  : Vanilla_QPSO
+Checkpoint File     : ablation_checkpoint_20k.json
+Results CSV         : ablation_results_20k.csv
+LaTeX Table         : ablation_latex_table_20k.tex
+Markdown Summary    : ablation_summary_20k.md
+
+✅ ViT Baseline Model Loaded and Operational in Native FP16.
+
+📄 Initialized new ablation checkpoint: 'ablation_checkpoint_20k.json'
+🎯 Execution Plan: 14 variants to evaluate:
+   [01/14] Vanilla_QPSO                       : Delta-well QPSO + double-exponential jump L*ln(1/u) + alpha decay
+   [02/14] Ablation_EMPSO_Gaussian            : Classical PSO (w=0.729, c1=c2=1.494) + Gaussian perturbation
+   [03/14] Ablation_QPSO_Uniform              : Delta-well QPSO with uniform step (L*u) replacing exponential tails
+   [04/14] Ablation_Laughlin_n1               : Hermite wavepacket fixed at single central node n=1 (L = 2.0*|C-x|)
+   [05/14] Ablation_Laughlin_n3               : Hermite wavepacket fixed at intermediate nodal order n=3 (L = 2/3*|C-x|)
+   [06/14] Ablation_Laughlin_n5               : Hermite wavepacket fixed at high nodal dispersion n=5 (L = 2/5*|C-x|)
+   [07/14] Ablation_Laughlin_Cyclic_NoAnneal  : Cyclic n in {1,3,5} with static beta=1.0 (thermal cooling disabled)
+   [08/14] Laughlin_QPSO_Full                 : Full Hermite-QPSO with cyclic n in {1,3,5} + dynamic beta cooling
+   [09/14] Ablation_DE_Only                   : 20% Differential Evolution + 80% Laughlin (EDA disabled: 0%)
+   [10/14] Ablation_EDA_Only                  : 10% Elite EDA Gaussian sampling + 90% Laughlin (DE disabled: 0%)
+   [11/14] Laughlin_DE_EDA_Full               : Full composite: 20% DE + 10% EDA + 70% two-stage Laughlin (n=5 -> 3)
+   [12/14] Ablation_Bandit_UniformRandom      : 50/50 Uniform random arm allocation (no UCB reinforcement learning)
+   [13/14] Ablation_Bandit_NoPhaseTransition  : Full UCB1 bandit without late-stage temporal bias towards tunneling
+   [14/14] Bandit_Physics_Full                : Full 2-Arm UCB Multi-Physics Bandit + bonus reward + tunneling phase shift
+-----------------------------------------------------------------------------------------------
+
+🚀 [1/14] STARTING VARIANT: Vanilla_QPSO
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.55 img/sec | ETA: 598.9m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.54 img/sec | ETA: 604.2m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 0.55 img/sec | ETA: 579.2m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 0.57 img/sec | ETA: 558.1m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 0.58 img/sec | ETA: 542.6m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 0.58 img/sec | ETA: 530.8m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 0.58 img/sec | ETA: 525.9m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 0.58 img/sec | ETA: 523.6m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 0.57 img/sec | ETA: 517.8m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 0.57 img/sec | ETA: 512.8m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 0.57 img/sec | ETA: 506.6m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 0.57 img/sec | ETA: 501.6m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 0.57 img/sec | ETA: 496.5m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 0.57 img/sec | ETA: 490.5m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 0.56 img/sec | ETA: 485.3m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 0.56 img/sec | ETA: 479.8m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 0.56 img/sec | ETA: 473.5m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 0.56 img/sec | ETA: 468.0m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.56 img/sec | ETA: 462.4m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.56 img/sec | ETA: 456.4m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.55 img/sec | ETA: 450.9m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.55 img/sec | ETA: 444.6m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.55 img/sec | ETA: 438.2m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.55 img/sec | ETA: 432.2m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.55 img/sec | ETA: 426.0m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.55 img/sec | ETA: 419.7m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.55 img/sec | ETA: 412.4m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.55 img/sec | ETA: 404.7m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.55 img/sec | ETA: 398.1m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.55 img/sec | ETA: 391.1m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.54 img/sec | ETA: 384.5m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.54 img/sec | ETA: 377.6m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.54 img/sec | ETA: 370.5m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.54 img/sec | ETA: 363.3m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.54 img/sec | ETA: 356.0m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.54 img/sec | ETA: 349.0m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.54 img/sec | ETA: 341.8m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.54 img/sec | ETA: 334.9m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.54 img/sec | ETA: 328.0m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.54 img/sec | ETA: 320.9m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.54 img/sec | ETA: 313.9m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.54 img/sec | ETA: 306.3m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.55 img/sec | ETA: 295.9m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.55 img/sec | ETA: 285.3m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.56 img/sec | ETA: 274.4m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.57 img/sec | ETA: 263.4m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.57 img/sec | ETA: 253.2m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.57 img/sec | ETA: 246.1m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.58 img/sec | ETA: 238.8m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.58 img/sec | ETA: 231.5m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.58 img/sec | ETA: 223.9m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.58 img/sec | ETA: 216.5m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.58 img/sec | ETA: 208.9m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.58 img/sec | ETA: 201.3m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.58 img/sec | ETA: 193.8m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.59 img/sec | ETA: 186.2m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.59 img/sec | ETA: 178.7m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.59 img/sec | ETA: 171.1m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.60 img/sec | ETA: 163.4m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.60 img/sec | ETA: 155.6m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.60 img/sec | ETA: 148.2m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.61 img/sec | ETA: 140.7m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.61 img/sec | ETA: 133.0m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.62 img/sec | ETA: 125.1m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.62 img/sec | ETA: 118.8m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.62 img/sec | ETA: 112.5m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.62 img/sec | ETA: 106.2m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.61 img/sec | ETA: 100.0m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.61 img/sec | ETA: 93.6m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.61 img/sec | ETA: 87.2m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.61 img/sec | ETA: 80.8m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.61 img/sec | ETA: 74.3m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.61 img/sec | ETA: 67.8m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.61 img/sec | ETA: 61.3m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.61 img/sec | ETA: 54.7m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.61 img/sec | ETA: 48.1m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.61 img/sec | ETA: 41.6m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.61 img/sec | ETA: 35.0m | Active VRAM: 221.7 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.61 img/sec | ETA: 28.4m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.61 img/sec | ETA: 21.8m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.61 img/sec | ETA: 15.2m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.62 img/sec | ETA:  8.7m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.62 img/sec | ETA:  2.2m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.62 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Vanilla_QPSO COMPLETE:
+   Overall ASR  : 19.48% (±0.55%)
+   Adult ASR    : 6.90% | Child ASR: 32.07%
+   Avg Queries  : 4929.7 ± 2185.5
+   L_inf / L2   : 0.0800 / 20.7964
+-----------------------------------------------------------------------------------------------
+
+🚀 [2/14] STARTING VARIANT: Ablation_EMPSO_Gaussian
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 1.29 img/sec | ETA: 254.6m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 1.28 img/sec | ETA: 254.2m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.46 img/sec | ETA: 219.6m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.51 img/sec | ETA: 209.6m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.58 img/sec | ETA: 198.7m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.61 img/sec | ETA: 192.1m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.60 img/sec | ETA: 191.0m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.58 img/sec | ETA: 190.4m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.56 img/sec | ETA: 190.4m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.56 img/sec | ETA: 188.4m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.54 img/sec | ETA: 187.4m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.53 img/sec | ETA: 185.9m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.52 img/sec | ETA: 185.6m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.50 img/sec | ETA: 185.4m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.46 img/sec | ETA: 187.1m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.43 img/sec | ETA: 188.6m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.41 img/sec | ETA: 188.5m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.38 img/sec | ETA: 189.1m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.35 img/sec | ETA: 191.3m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.32 img/sec | ETA: 191.8m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 1.30 img/sec | ETA: 192.4m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 1.27 img/sec | ETA: 192.7m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 1.25 img/sec | ETA: 193.4m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 1.22 img/sec | ETA: 193.8m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 1.21 img/sec | ETA: 192.7m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 1.20 img/sec | ETA: 191.8m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 1.20 img/sec | ETA: 188.2m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 1.20 img/sec | ETA: 184.4m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 1.19 img/sec | ETA: 183.1m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 1.17 img/sec | ETA: 182.3m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 1.15 img/sec | ETA: 182.2m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 1.13 img/sec | ETA: 181.0m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 1.12 img/sec | ETA: 179.1m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 1.12 img/sec | ETA: 175.9m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 1.12 img/sec | ETA: 172.3m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 1.12 img/sec | ETA: 168.9m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 1.11 img/sec | ETA: 166.8m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 1.10 img/sec | ETA: 165.2m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 1.08 img/sec | ETA: 163.6m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 1.07 img/sec | ETA: 162.2m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 1.06 img/sec | ETA: 160.5m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 1.05 img/sec | ETA: 157.1m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 1.07 img/sec | ETA: 151.0m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 1.09 img/sec | ETA: 144.6m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 1.11 img/sec | ETA: 138.2m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 1.13 img/sec | ETA: 131.9m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 1.15 img/sec | ETA: 126.5m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 1.15 img/sec | ETA: 122.8m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 1.16 img/sec | ETA: 118.8m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 1.16 img/sec | ETA: 114.8m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 1.17 img/sec | ETA: 110.4m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 1.18 img/sec | ETA: 106.2m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 1.19 img/sec | ETA: 101.7m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 1.20 img/sec | ETA: 97.4m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 1.22 img/sec | ETA: 93.3m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 1.23 img/sec | ETA: 89.0m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 1.24 img/sec | ETA: 84.9m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 1.25 img/sec | ETA: 80.7m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 1.27 img/sec | ETA: 76.7m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.29 img/sec | ETA: 72.5m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.30 img/sec | ETA: 68.7m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.32 img/sec | ETA: 64.8m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.33 img/sec | ETA: 61.0m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.35 img/sec | ETA: 57.2m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.34 img/sec | ETA: 54.7m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.34 img/sec | ETA: 51.9m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.33 img/sec | ETA: 49.1m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.32 img/sec | ETA: 46.4m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.32 img/sec | ETA: 43.4m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.32 img/sec | ETA: 40.4m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.31 img/sec | ETA: 37.5m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.31 img/sec | ETA: 34.5m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.31 img/sec | ETA: 31.5m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.31 img/sec | ETA: 28.5m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.31 img/sec | ETA: 25.4m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.32 img/sec | ETA: 22.2m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.32 img/sec | ETA: 19.1m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.33 img/sec | ETA: 16.0m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.34 img/sec | ETA: 12.9m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.35 img/sec | ETA:  9.9m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.36 img/sec | ETA:  6.9m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.36 img/sec | ETA:  3.9m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.36 img/sec | ETA:  1.0m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.37 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_EMPSO_Gaussian COMPLETE:
+   Overall ASR  : 87.57% (±0.46%)
+   Adult ASR    : 81.15% | Child ASR: 94.00%
+   Avg Queries  : 2172.5 ± 2041.7
+   L_inf / L2   : 0.0801 / 25.6875
+   Δ ASR vs Base: +68.09% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [3/14] STARTING VARIANT: Ablation_QPSO_Uniform
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.53 img/sec | ETA: 622.5m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.52 img/sec | ETA: 623.9m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 0.53 img/sec | ETA: 603.8m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 0.54 img/sec | ETA: 592.0m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 0.54 img/sec | ETA: 579.5m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 0.54 img/sec | ETA: 569.7m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 0.54 img/sec | ETA: 564.8m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 0.54 img/sec | ETA: 560.2m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 0.54 img/sec | ETA: 554.8m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 0.54 img/sec | ETA: 548.3m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 0.53 img/sec | ETA: 541.3m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 0.53 img/sec | ETA: 534.7m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 0.53 img/sec | ETA: 528.2m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 0.53 img/sec | ETA: 521.7m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 0.53 img/sec | ETA: 515.4m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 0.53 img/sec | ETA: 508.5m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 0.53 img/sec | ETA: 501.7m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 0.53 img/sec | ETA: 495.1m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.53 img/sec | ETA: 488.6m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.53 img/sec | ETA: 481.8m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.52 img/sec | ETA: 475.1m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.52 img/sec | ETA: 468.2m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.52 img/sec | ETA: 461.0m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.52 img/sec | ETA: 454.1m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.52 img/sec | ETA: 447.1m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.52 img/sec | ETA: 440.0m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.52 img/sec | ETA: 432.3m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.52 img/sec | ETA: 424.6m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.52 img/sec | ETA: 417.3m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.52 img/sec | ETA: 409.8m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.52 img/sec | ETA: 402.3m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.52 img/sec | ETA: 395.0m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.52 img/sec | ETA: 387.5m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.52 img/sec | ETA: 379.9m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.52 img/sec | ETA: 372.2m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.52 img/sec | ETA: 364.6m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.52 img/sec | ETA: 357.1m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.52 img/sec | ETA: 349.6m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.52 img/sec | ETA: 342.1m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.52 img/sec | ETA: 334.6m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.52 img/sec | ETA: 327.1m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.52 img/sec | ETA: 319.2m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.52 img/sec | ETA: 308.7m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.53 img/sec | ETA: 297.9m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.53 img/sec | ETA: 287.0m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.54 img/sec | ETA: 275.7m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.55 img/sec | ETA: 265.4m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.55 img/sec | ETA: 258.1m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.55 img/sec | ETA: 250.5m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.55 img/sec | ETA: 242.9m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.55 img/sec | ETA: 235.2m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.55 img/sec | ETA: 227.5m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.55 img/sec | ETA: 219.7m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.55 img/sec | ETA: 212.0m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.55 img/sec | ETA: 204.2m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.56 img/sec | ETA: 196.2m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.56 img/sec | ETA: 188.5m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.56 img/sec | ETA: 180.8m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.56 img/sec | ETA: 172.8m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.57 img/sec | ETA: 164.8m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.57 img/sec | ETA: 157.1m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.57 img/sec | ETA: 149.4m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.57 img/sec | ETA: 141.5m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.58 img/sec | ETA: 133.2m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.58 img/sec | ETA: 126.3m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.58 img/sec | ETA: 119.6m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.58 img/sec | ETA: 112.8m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.58 img/sec | ETA: 106.1m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.58 img/sec | ETA: 99.3m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.58 img/sec | ETA: 92.5m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.58 img/sec | ETA: 85.7m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.58 img/sec | ETA: 78.8m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.57 img/sec | ETA: 71.9m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.57 img/sec | ETA: 65.0m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.57 img/sec | ETA: 58.0m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.57 img/sec | ETA: 51.1m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.57 img/sec | ETA: 44.1m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.57 img/sec | ETA: 37.1m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.57 img/sec | ETA: 30.2m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.58 img/sec | ETA: 23.2m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.58 img/sec | ETA: 16.2m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.58 img/sec | ETA:  9.2m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.58 img/sec | ETA:  2.3m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.58 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_QPSO_Uniform COMPLETE:
+   Overall ASR  : 13.56% (±0.47%)
+   Adult ASR    : 2.79% | Child ASR: 24.33%
+   Avg Queries  : 5208.0 ± 1989.6
+   L_inf / L2   : 0.0800 / 18.2026
+   Δ ASR vs Base: -5.92% (*** p=1.26e-187)
+-----------------------------------------------------------------------------------------------
+
+🚀 [4/14] STARTING VARIANT: Ablation_Laughlin_n1
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.53 img/sec | ETA: 626.1m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.51 img/sec | ETA: 638.4m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 0.53 img/sec | ETA: 603.1m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 0.54 img/sec | ETA: 588.2m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 0.55 img/sec | ETA: 571.3m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 0.55 img/sec | ETA: 558.2m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 0.55 img/sec | ETA: 553.8m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 0.55 img/sec | ETA: 550.5m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 0.54 img/sec | ETA: 546.0m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 0.54 img/sec | ETA: 539.6m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 0.54 img/sec | ETA: 534.5m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 0.54 img/sec | ETA: 528.8m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 0.54 img/sec | ETA: 523.4m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 0.54 img/sec | ETA: 517.8m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 0.53 img/sec | ETA: 512.1m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 0.53 img/sec | ETA: 506.0m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 0.53 img/sec | ETA: 499.7m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 0.53 img/sec | ETA: 494.3m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.53 img/sec | ETA: 488.5m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.53 img/sec | ETA: 482.4m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.52 img/sec | ETA: 476.3m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.52 img/sec | ETA: 469.8m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.52 img/sec | ETA: 463.1m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.52 img/sec | ETA: 456.6m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.52 img/sec | ETA: 450.0m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.52 img/sec | ETA: 443.3m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.52 img/sec | ETA: 435.6m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.52 img/sec | ETA: 427.7m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.52 img/sec | ETA: 420.6m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.52 img/sec | ETA: 413.2m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.52 img/sec | ETA: 406.2m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.51 img/sec | ETA: 399.0m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.51 img/sec | ETA: 391.6m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.51 img/sec | ETA: 384.1m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.51 img/sec | ETA: 376.5m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.51 img/sec | ETA: 369.0m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.51 img/sec | ETA: 361.5m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.51 img/sec | ETA: 354.2m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.51 img/sec | ETA: 346.8m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.51 img/sec | ETA: 339.5m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.51 img/sec | ETA: 332.1m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.51 img/sec | ETA: 324.0m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.52 img/sec | ETA: 312.1m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.52 img/sec | ETA: 300.2m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.53 img/sec | ETA: 288.0m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.54 img/sec | ETA: 275.6m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.55 img/sec | ETA: 264.7m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.55 img/sec | ETA: 257.1m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.55 img/sec | ETA: 249.2m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.55 img/sec | ETA: 241.2m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.56 img/sec | ETA: 232.9m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.56 img/sec | ETA: 224.8m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.56 img/sec | ETA: 216.5m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.56 img/sec | ETA: 208.3m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.57 img/sec | ETA: 200.2m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.57 img/sec | ETA: 192.0m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.57 img/sec | ETA: 184.0m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.58 img/sec | ETA: 175.8m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.58 img/sec | ETA: 167.5m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.59 img/sec | ETA: 159.1m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.59 img/sec | ETA: 151.2m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.60 img/sec | ETA: 143.4m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.60 img/sec | ETA: 135.4m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.61 img/sec | ETA: 127.1m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.61 img/sec | ETA: 120.7m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.61 img/sec | ETA: 114.4m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.61 img/sec | ETA: 108.0m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.60 img/sec | ETA: 101.6m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.60 img/sec | ETA: 95.2m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.60 img/sec | ETA: 88.6m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.60 img/sec | ETA: 82.1m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.60 img/sec | ETA: 75.6m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.60 img/sec | ETA: 69.0m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.60 img/sec | ETA: 62.3m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.60 img/sec | ETA: 55.6m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.60 img/sec | ETA: 48.9m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.60 img/sec | ETA: 42.2m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.60 img/sec | ETA: 35.5m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.60 img/sec | ETA: 28.8m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.60 img/sec | ETA: 22.1m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.61 img/sec | ETA: 15.4m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.61 img/sec | ETA:  8.8m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.61 img/sec | ETA:  2.2m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.61 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Laughlin_n1 COMPLETE:
+   Overall ASR  : 33.10% (±0.65%)
+   Adult ASR    : 15.47% | Child ASR: 50.73%
+   Avg Queries  : 4708.8 ± 2250.2
+   L_inf / L2   : 0.0801 / 22.7593
+   Δ ASR vs Base: +13.62% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [5/14] STARTING VARIANT: Ablation_Laughlin_n3
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 1.04 img/sec | ETA: 318.0m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 1.01 img/sec | ETA: 322.5m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.14 img/sec | ETA: 282.5m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.18 img/sec | ETA: 268.1m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.23 img/sec | ETA: 254.6m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.27 img/sec | ETA: 244.1m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.26 img/sec | ETA: 241.8m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.25 img/sec | ETA: 240.6m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.24 img/sec | ETA: 239.6m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.24 img/sec | ETA: 236.6m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.23 img/sec | ETA: 235.3m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.23 img/sec | ETA: 232.9m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.21 img/sec | ETA: 231.8m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.20 img/sec | ETA: 231.2m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.18 img/sec | ETA: 232.2m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.16 img/sec | ETA: 232.8m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.14 img/sec | ETA: 231.8m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.13 img/sec | ETA: 232.0m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.10 img/sec | ETA: 233.2m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.09 img/sec | ETA: 233.0m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 1.07 img/sec | ETA: 232.4m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 1.06 img/sec | ETA: 231.9m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 1.04 img/sec | ETA: 231.6m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 1.03 img/sec | ETA: 231.5m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 1.02 img/sec | ETA: 229.8m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 1.00 img/sec | ETA: 228.4m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 1.00 img/sec | ETA: 224.3m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 1.01 img/sec | ETA: 219.7m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 1.00 img/sec | ETA: 217.5m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.99 img/sec | ETA: 215.8m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.97 img/sec | ETA: 215.1m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.96 img/sec | ETA: 213.3m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.96 img/sec | ETA: 210.7m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.95 img/sec | ETA: 206.8m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.95 img/sec | ETA: 202.5m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.95 img/sec | ETA: 198.6m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.95 img/sec | ETA: 195.7m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.94 img/sec | ETA: 193.5m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.93 img/sec | ETA: 191.3m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.92 img/sec | ETA: 189.2m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.91 img/sec | ETA: 186.8m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.90 img/sec | ETA: 182.9m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.92 img/sec | ETA: 175.9m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.93 img/sec | ETA: 168.7m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.95 img/sec | ETA: 161.5m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.97 img/sec | ETA: 154.2m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.98 img/sec | ETA: 148.0m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.98 img/sec | ETA: 143.9m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.99 img/sec | ETA: 139.4m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.99 img/sec | ETA: 134.8m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.99 img/sec | ETA: 130.0m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 1.00 img/sec | ETA: 125.2m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 1.01 img/sec | ETA: 120.2m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 1.02 img/sec | ETA: 115.3m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 1.03 img/sec | ETA: 110.5m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 1.03 img/sec | ETA: 105.6m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 1.04 img/sec | ETA: 100.8m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 1.05 img/sec | ETA: 96.1m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 1.07 img/sec | ETA: 91.3m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.08 img/sec | ETA: 86.5m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.09 img/sec | ETA: 82.0m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.10 img/sec | ETA: 77.5m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.11 img/sec | ETA: 73.0m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.13 img/sec | ETA: 68.5m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.12 img/sec | ETA: 65.4m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.12 img/sec | ETA: 62.0m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.11 img/sec | ETA: 58.7m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.11 img/sec | ETA: 55.3m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.11 img/sec | ETA: 51.8m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.11 img/sec | ETA: 48.2m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.10 img/sec | ETA: 44.8m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.10 img/sec | ETA: 41.2m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.10 img/sec | ETA: 37.7m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.10 img/sec | ETA: 34.0m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.10 img/sec | ETA: 30.3m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.10 img/sec | ETA: 26.6m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.11 img/sec | ETA: 22.9m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.11 img/sec | ETA: 19.2m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.12 img/sec | ETA: 15.5m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.12 img/sec | ETA: 11.9m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.13 img/sec | ETA:  8.3m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.13 img/sec | ETA:  4.7m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.14 img/sec | ETA:  1.2m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.14 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Laughlin_n3 COMPLETE:
+   Overall ASR  : 82.92% (±0.52%)
+   Adult ASR    : 76.22% | Child ASR: 89.62%
+   Avg Queries  : 2530.0 ± 2013.0
+   L_inf / L2   : 0.0801 / 20.2066
+   Δ ASR vs Base: +63.44% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [6/14] STARTING VARIANT: Ablation_Laughlin_n5
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.94 img/sec | ETA: 350.0m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.94 img/sec | ETA: 345.2m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.06 img/sec | ETA: 303.9m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.10 img/sec | ETA: 289.2m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.14 img/sec | ETA: 274.0m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.18 img/sec | ETA: 262.7m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.16 img/sec | ETA: 262.9m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.14 img/sec | ETA: 263.4m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.13 img/sec | ETA: 263.5m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.12 img/sec | ETA: 261.0m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.11 img/sec | ETA: 259.7m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.10 img/sec | ETA: 258.5m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.09 img/sec | ETA: 258.2m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.08 img/sec | ETA: 257.9m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.05 img/sec | ETA: 259.2m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.03 img/sec | ETA: 261.1m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.02 img/sec | ETA: 259.6m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.00 img/sec | ETA: 260.5m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.98 img/sec | ETA: 262.8m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.96 img/sec | ETA: 263.1m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.95 img/sec | ETA: 263.2m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.93 img/sec | ETA: 263.5m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.92 img/sec | ETA: 263.2m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.90 img/sec | ETA: 262.8m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.89 img/sec | ETA: 261.0m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.89 img/sec | ETA: 259.0m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.89 img/sec | ETA: 254.2m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.89 img/sec | ETA: 249.8m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.88 img/sec | ETA: 247.6m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.87 img/sec | ETA: 246.1m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.85 img/sec | ETA: 245.3m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.84 img/sec | ETA: 243.1m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.84 img/sec | ETA: 239.8m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.84 img/sec | ETA: 235.3m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.84 img/sec | ETA: 230.3m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.84 img/sec | ETA: 226.1m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.83 img/sec | ETA: 222.8m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.82 img/sec | ETA: 220.0m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.82 img/sec | ETA: 217.4m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.81 img/sec | ETA: 215.0m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.80 img/sec | ETA: 212.3m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.80 img/sec | ETA: 207.7m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.81 img/sec | ETA: 199.9m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.82 img/sec | ETA: 191.8m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.84 img/sec | ETA: 183.5m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.85 img/sec | ETA: 175.3m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.86 img/sec | ETA: 168.3m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.86 img/sec | ETA: 163.8m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.87 img/sec | ETA: 158.7m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.87 img/sec | ETA: 153.7m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.87 img/sec | ETA: 148.4m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.88 img/sec | ETA: 142.9m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.88 img/sec | ETA: 137.3m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.89 img/sec | ETA: 131.8m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.90 img/sec | ETA: 126.5m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.90 img/sec | ETA: 121.0m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.91 img/sec | ETA: 115.6m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.92 img/sec | ETA: 110.2m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.93 img/sec | ETA: 104.7m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.94 img/sec | ETA: 99.2m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.95 img/sec | ETA: 94.1m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.96 img/sec | ETA: 88.9m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.97 img/sec | ETA: 83.7m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.98 img/sec | ETA: 78.6m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.98 img/sec | ETA: 75.1m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.97 img/sec | ETA: 71.3m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.97 img/sec | ETA: 67.5m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.96 img/sec | ETA: 63.7m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.96 img/sec | ETA: 59.7m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.96 img/sec | ETA: 55.6m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.95 img/sec | ETA: 51.8m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.95 img/sec | ETA: 47.6m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.95 img/sec | ETA: 43.6m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.95 img/sec | ETA: 39.4m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.95 img/sec | ETA: 35.2m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.95 img/sec | ETA: 30.9m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.95 img/sec | ETA: 26.6m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.96 img/sec | ETA: 22.3m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.96 img/sec | ETA: 18.1m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.96 img/sec | ETA: 13.8m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.97 img/sec | ETA:  9.6m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.97 img/sec | ETA:  5.5m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.97 img/sec | ETA:  1.4m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.98 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Laughlin_n5 COMPLETE:
+   Overall ASR  : 60.96% (±0.68%)
+   Adult ASR    : 50.66% | Child ASR: 71.26%
+   Avg Queries  : 2939.1 ± 2525.6
+   L_inf / L2   : 0.0801 / 17.7548
+   Δ ASR vs Base: +41.48% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [7/14] STARTING VARIANT: Ablation_Laughlin_Cyclic_NoAnneal
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.62 img/sec | ETA: 534.9m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.58 img/sec | ETA: 557.2m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 0.65 img/sec | ETA: 495.3m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 0.67 img/sec | ETA: 470.8m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 0.69 img/sec | ETA: 453.0m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 0.71 img/sec | ETA: 434.3m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 0.71 img/sec | ETA: 432.2m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 0.70 img/sec | ETA: 431.9m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 0.69 img/sec | ETA: 429.1m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 0.69 img/sec | ETA: 423.8m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 0.69 img/sec | ETA: 420.8m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 0.68 img/sec | ETA: 417.2m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 0.68 img/sec | ETA: 414.3m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 0.67 img/sec | ETA: 412.1m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 0.67 img/sec | ETA: 409.8m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 0.66 img/sec | ETA: 407.5m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 0.66 img/sec | ETA: 403.1m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 0.65 img/sec | ETA: 400.9m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.64 img/sec | ETA: 399.4m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.64 img/sec | ETA: 396.1m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.63 img/sec | ETA: 392.9m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.63 img/sec | ETA: 389.4m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.63 img/sec | ETA: 385.7m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.62 img/sec | ETA: 381.7m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.62 img/sec | ETA: 377.3m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.62 img/sec | ETA: 372.8m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.62 img/sec | ETA: 366.4m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.62 img/sec | ETA: 359.2m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.61 img/sec | ETA: 354.1m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.61 img/sec | ETA: 349.1m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.61 img/sec | ETA: 344.6m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.60 img/sec | ETA: 339.7m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.60 img/sec | ETA: 334.2m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.60 img/sec | ETA: 327.9m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.60 img/sec | ETA: 321.4m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.60 img/sec | ETA: 315.3m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.60 img/sec | ETA: 309.6m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.60 img/sec | ETA: 304.4m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.59 img/sec | ETA: 299.0m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.59 img/sec | ETA: 293.5m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.59 img/sec | ETA: 288.0m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.59 img/sec | ETA: 281.2m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.60 img/sec | ETA: 270.4m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.61 img/sec | ETA: 259.5m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.62 img/sec | ETA: 248.5m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.63 img/sec | ETA: 237.3m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.64 img/sec | ETA: 227.7m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.64 img/sec | ETA: 221.3m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.64 img/sec | ETA: 214.3m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.64 img/sec | ETA: 207.3m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.65 img/sec | ETA: 200.0m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.65 img/sec | ETA: 192.7m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.66 img/sec | ETA: 185.2m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.66 img/sec | ETA: 177.8m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.66 img/sec | ETA: 170.6m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.67 img/sec | ETA: 163.2m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.67 img/sec | ETA: 156.1m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.68 img/sec | ETA: 148.8m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.69 img/sec | ETA: 141.5m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.70 img/sec | ETA: 134.1m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.70 img/sec | ETA: 127.2m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.71 img/sec | ETA: 120.4m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.72 img/sec | ETA: 113.4m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.73 img/sec | ETA: 106.4m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.72 img/sec | ETA: 101.2m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.72 img/sec | ETA: 96.0m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.72 img/sec | ETA: 90.6m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.72 img/sec | ETA: 85.4m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.72 img/sec | ETA: 80.0m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.72 img/sec | ETA: 74.5m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.71 img/sec | ETA: 69.1m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.71 img/sec | ETA: 63.6m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.71 img/sec | ETA: 58.1m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.71 img/sec | ETA: 52.5m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.71 img/sec | ETA: 46.8m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.71 img/sec | ETA: 41.1m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.71 img/sec | ETA: 35.4m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.72 img/sec | ETA: 29.7m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.72 img/sec | ETA: 24.1m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.72 img/sec | ETA: 18.4m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.73 img/sec | ETA: 12.8m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.73 img/sec | ETA:  7.3m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.73 img/sec | ETA:  1.8m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.73 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Laughlin_Cyclic_NoAnneal COMPLETE:
+   Overall ASR  : 47.22% (±0.69%)
+   Adult ASR    : 30.61% | Child ASR: 63.85%
+   Avg Queries  : 3917.7 ± 2477.9
+   L_inf / L2   : 0.0801 / 21.8757
+   Δ ASR vs Base: +27.74% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [8/14] STARTING VARIANT: Laughlin_QPSO_Full
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.87 img/sec | ETA: 380.3m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.83 img/sec | ETA: 391.1m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 0.93 img/sec | ETA: 345.2m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 0.97 img/sec | ETA: 326.4m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.01 img/sec | ETA: 311.2m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.03 img/sec | ETA: 299.0m | Active VRAM: 221.7 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.03 img/sec | ETA: 297.4m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.02 img/sec | ETA: 296.5m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.01 img/sec | ETA: 295.1m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.01 img/sec | ETA: 291.0m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.00 img/sec | ETA: 289.3m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.00 img/sec | ETA: 286.2m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 0.99 img/sec | ETA: 284.8m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 0.98 img/sec | ETA: 284.0m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 0.96 img/sec | ETA: 283.7m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 0.95 img/sec | ETA: 283.5m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 0.94 img/sec | ETA: 281.5m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 0.93 img/sec | ETA: 281.2m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 0.91 img/sec | ETA: 281.8m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.90 img/sec | ETA: 280.7m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.89 img/sec | ETA: 279.5m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.88 img/sec | ETA: 278.3m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.87 img/sec | ETA: 276.9m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.86 img/sec | ETA: 275.6m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.85 img/sec | ETA: 273.3m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.85 img/sec | ETA: 270.9m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.85 img/sec | ETA: 266.2m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.85 img/sec | ETA: 260.9m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.84 img/sec | ETA: 257.9m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.84 img/sec | ETA: 255.2m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.83 img/sec | ETA: 253.4m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.82 img/sec | ETA: 250.7m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.81 img/sec | ETA: 247.3m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.81 img/sec | ETA: 242.7m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.81 img/sec | ETA: 237.8m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.81 img/sec | ETA: 233.2m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.81 img/sec | ETA: 229.5m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.80 img/sec | ETA: 226.4m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.79 img/sec | ETA: 223.3m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.79 img/sec | ETA: 220.2m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.78 img/sec | ETA: 217.0m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.78 img/sec | ETA: 212.1m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.79 img/sec | ETA: 204.1m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.80 img/sec | ETA: 195.8m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.82 img/sec | ETA: 187.4m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.83 img/sec | ETA: 179.0m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.85 img/sec | ETA: 171.8m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.85 img/sec | ETA: 167.0m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.85 img/sec | ETA: 161.8m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.85 img/sec | ETA: 156.5m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.86 img/sec | ETA: 150.9m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.86 img/sec | ETA: 145.4m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.87 img/sec | ETA: 139.6m | Active VRAM: 221.7 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.88 img/sec | ETA: 134.0m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.88 img/sec | ETA: 128.5m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.89 img/sec | ETA: 122.9m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.90 img/sec | ETA: 117.3m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.91 img/sec | ETA: 111.8m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.92 img/sec | ETA: 106.3m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.93 img/sec | ETA: 100.7m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 0.94 img/sec | ETA: 95.5m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 0.94 img/sec | ETA: 90.3m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 0.96 img/sec | ETA: 85.1m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 0.97 img/sec | ETA: 79.8m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 0.96 img/sec | ETA: 76.1m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 0.96 img/sec | ETA: 72.2m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 0.96 img/sec | ETA: 68.3m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 0.95 img/sec | ETA: 64.4m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 0.95 img/sec | ETA: 60.3m | Active VRAM: 221.7 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 0.95 img/sec | ETA: 56.1m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 0.95 img/sec | ETA: 52.1m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 0.95 img/sec | ETA: 47.9m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 0.94 img/sec | ETA: 43.8m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 0.94 img/sec | ETA: 39.5m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 0.94 img/sec | ETA: 35.3m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 0.95 img/sec | ETA: 31.0m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 0.95 img/sec | ETA: 26.7m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 0.95 img/sec | ETA: 22.4m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 0.96 img/sec | ETA: 18.1m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 0.96 img/sec | ETA: 13.8m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 0.97 img/sec | ETA:  9.6m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 0.97 img/sec | ETA:  5.5m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 0.97 img/sec | ETA:  1.4m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 0.98 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Laughlin_QPSO_Full COMPLETE:
+   Overall ASR  : 82.14% (±0.53%)
+   Adult ASR    : 75.06% | Child ASR: 89.22%
+   Avg Queries  : 2951.5 ± 2089.6
+   L_inf / L2   : 0.0801 / 20.9425
+   Δ ASR vs Base: +62.66% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [9/14] STARTING VARIANT: Ablation_DE_Only
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 1.13 img/sec | ETA: 292.7m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 1.11 img/sec | ETA: 294.4m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.24 img/sec | ETA: 259.7m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.29 img/sec | ETA: 246.5m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.34 img/sec | ETA: 234.6m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.37 img/sec | ETA: 225.9m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.36 img/sec | ETA: 225.1m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.34 img/sec | ETA: 224.3m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.32 img/sec | ETA: 224.8m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.32 img/sec | ETA: 222.2m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.31 img/sec | ETA: 221.3m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.30 img/sec | ETA: 219.2m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.29 img/sec | ETA: 218.7m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.27 img/sec | ETA: 218.3m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.24 img/sec | ETA: 219.8m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.22 img/sec | ETA: 221.1m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.20 img/sec | ETA: 220.5m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.18 img/sec | ETA: 221.1m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.16 img/sec | ETA: 222.5m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.14 img/sec | ETA: 222.9m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 1.12 img/sec | ETA: 222.9m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 1.10 img/sec | ETA: 223.3m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 1.08 img/sec | ETA: 223.3m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 1.06 img/sec | ETA: 223.5m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 1.05 img/sec | ETA: 222.2m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 1.04 img/sec | ETA: 220.8m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 1.04 img/sec | ETA: 216.8m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 1.04 img/sec | ETA: 212.6m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 1.03 img/sec | ETA: 211.0m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 1.02 img/sec | ETA: 209.7m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 1.00 img/sec | ETA: 209.3m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.99 img/sec | ETA: 207.8m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.98 img/sec | ETA: 205.4m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.98 img/sec | ETA: 201.5m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.98 img/sec | ETA: 197.3m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.98 img/sec | ETA: 193.6m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.97 img/sec | ETA: 190.9m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.96 img/sec | ETA: 188.9m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.95 img/sec | ETA: 186.9m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.94 img/sec | ETA: 185.1m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.93 img/sec | ETA: 182.9m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.92 img/sec | ETA: 179.1m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.94 img/sec | ETA: 172.4m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.95 img/sec | ETA: 165.4m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.97 img/sec | ETA: 158.2m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.99 img/sec | ETA: 151.2m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 1.00 img/sec | ETA: 145.2m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 1.00 img/sec | ETA: 141.2m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 1.00 img/sec | ETA: 136.8m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 1.01 img/sec | ETA: 132.3m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 1.01 img/sec | ETA: 127.7m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 1.02 img/sec | ETA: 122.9m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 1.03 img/sec | ETA: 118.1m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 1.04 img/sec | ETA: 113.3m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 1.04 img/sec | ETA: 108.6m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 1.05 img/sec | ETA: 103.8m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 1.06 img/sec | ETA: 99.1m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 1.07 img/sec | ETA: 94.5m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 1.08 img/sec | ETA: 89.8m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.10 img/sec | ETA: 85.1m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.11 img/sec | ETA: 80.6m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.12 img/sec | ETA: 76.3m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.13 img/sec | ETA: 71.8m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.15 img/sec | ETA: 67.4m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.14 img/sec | ETA: 64.4m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.13 img/sec | ETA: 61.1m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.13 img/sec | ETA: 57.8m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.12 img/sec | ETA: 54.6m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.12 img/sec | ETA: 51.1m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.12 img/sec | ETA: 47.6m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.11 img/sec | ETA: 44.3m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.11 img/sec | ETA: 40.7m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.11 img/sec | ETA: 37.2m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.11 img/sec | ETA: 33.6m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.11 img/sec | ETA: 30.0m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.11 img/sec | ETA: 26.4m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.12 img/sec | ETA: 22.7m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.12 img/sec | ETA: 19.0m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.13 img/sec | ETA: 15.4m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.13 img/sec | ETA: 11.8m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.14 img/sec | ETA:  8.2m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.14 img/sec | ETA:  4.7m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.15 img/sec | ETA:  1.2m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.15 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_DE_Only COMPLETE:
+   Overall ASR  : 80.90% (±0.55%)
+   Adult ASR    : 73.55% | Child ASR: 88.25%
+   Avg Queries  : 2534.9 ± 2142.7
+   L_inf / L2   : 0.0801 / 18.9986
+   Δ ASR vs Base: +61.42% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [10/14] STARTING VARIANT: Ablation_EDA_Only
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 1.05 img/sec | ETA: 313.2m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 1.05 img/sec | ETA: 311.0m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.18 img/sec | ETA: 271.8m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.23 img/sec | ETA: 258.4m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.27 img/sec | ETA: 246.2m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.30 img/sec | ETA: 237.4m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.28 img/sec | ETA: 238.8m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.26 img/sec | ETA: 239.7m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.24 img/sec | ETA: 240.2m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.24 img/sec | ETA: 237.2m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.22 img/sec | ETA: 236.9m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.21 img/sec | ETA: 235.2m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.19 img/sec | ETA: 235.6m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.18 img/sec | ETA: 235.3m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.15 img/sec | ETA: 237.1m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.13 img/sec | ETA: 238.5m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.11 img/sec | ETA: 238.0m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.10 img/sec | ETA: 238.1m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.07 img/sec | ETA: 240.0m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.06 img/sec | ETA: 240.0m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 1.04 img/sec | ETA: 240.1m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 1.02 img/sec | ETA: 240.9m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 1.00 img/sec | ETA: 241.0m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.99 img/sec | ETA: 240.6m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.98 img/sec | ETA: 239.0m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.97 img/sec | ETA: 237.5m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.97 img/sec | ETA: 233.1m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.97 img/sec | ETA: 228.7m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.96 img/sec | ETA: 227.1m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.94 img/sec | ETA: 226.1m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.93 img/sec | ETA: 225.6m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.92 img/sec | ETA: 224.1m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.91 img/sec | ETA: 221.3m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.91 img/sec | ETA: 217.2m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.91 img/sec | ETA: 212.7m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.91 img/sec | ETA: 208.9m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.90 img/sec | ETA: 206.0m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.89 img/sec | ETA: 203.9m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.88 img/sec | ETA: 201.7m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.87 img/sec | ETA: 199.7m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.86 img/sec | ETA: 197.3m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.85 img/sec | ETA: 193.4m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.87 img/sec | ETA: 186.1m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.88 img/sec | ETA: 178.6m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.90 img/sec | ETA: 170.9m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.91 img/sec | ETA: 163.2m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.93 img/sec | ETA: 156.8m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.93 img/sec | ETA: 152.6m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.93 img/sec | ETA: 147.8m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.93 img/sec | ETA: 143.1m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.94 img/sec | ETA: 138.1m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.94 img/sec | ETA: 133.0m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.95 img/sec | ETA: 127.8m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.96 img/sec | ETA: 122.7m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.96 img/sec | ETA: 117.6m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.97 img/sec | ETA: 112.5m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.98 img/sec | ETA: 107.4m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.99 img/sec | ETA: 102.4m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 1.00 img/sec | ETA: 97.3m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.01 img/sec | ETA: 92.2m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.02 img/sec | ETA: 87.4m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.03 img/sec | ETA: 82.7m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.04 img/sec | ETA: 77.8m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.06 img/sec | ETA: 73.0m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.05 img/sec | ETA: 69.8m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.05 img/sec | ETA: 66.3m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.04 img/sec | ETA: 62.8m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.03 img/sec | ETA: 59.3m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.03 img/sec | ETA: 55.6m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.03 img/sec | ETA: 51.8m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.02 img/sec | ETA: 48.2m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.02 img/sec | ETA: 44.3m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.02 img/sec | ETA: 40.6m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.02 img/sec | ETA: 36.7m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.02 img/sec | ETA: 32.8m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.02 img/sec | ETA: 28.8m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.02 img/sec | ETA: 24.8m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.03 img/sec | ETA: 20.8m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.03 img/sec | ETA: 16.8m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.04 img/sec | ETA: 12.8m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.04 img/sec | ETA:  8.9m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.05 img/sec | ETA:  5.1m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.05 img/sec | ETA:  1.3m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.05 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_EDA_Only COMPLETE:
+   Overall ASR  : 68.02% (±0.65%)
+   Adult ASR    : 58.97% | Child ASR: 77.08%
+   Avg Queries  : 2747.6 ± 2425.9
+   L_inf / L2   : 0.0801 / 17.7560
+   Δ ASR vs Base: +48.54% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [11/14] STARTING VARIANT: Laughlin_DE_EDA_Full
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 1.15 img/sec | ETA: 285.5m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 1.15 img/sec | ETA: 282.6m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.29 img/sec | ETA: 249.4m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.34 img/sec | ETA: 237.4m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.38 img/sec | ETA: 227.3m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.42 img/sec | ETA: 218.5m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.41 img/sec | ETA: 217.1m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.40 img/sec | ETA: 214.9m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.38 img/sec | ETA: 215.0m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.38 img/sec | ETA: 212.9m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.36 img/sec | ETA: 212.7m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.35 img/sec | ETA: 211.3m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.33 img/sec | ETA: 211.3m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.31 img/sec | ETA: 211.2m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.28 img/sec | ETA: 213.0m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.26 img/sec | ETA: 214.2m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.24 img/sec | ETA: 213.8m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.22 img/sec | ETA: 214.4m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.19 img/sec | ETA: 216.3m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.17 img/sec | ETA: 216.8m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 1.15 img/sec | ETA: 216.9m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 1.13 img/sec | ETA: 217.5m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 1.11 img/sec | ETA: 217.7m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 1.09 img/sec | ETA: 218.1m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 1.07 img/sec | ETA: 217.2m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 1.06 img/sec | ETA: 215.9m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 1.06 img/sec | ETA: 211.9m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 1.06 img/sec | ETA: 208.0m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 1.05 img/sec | ETA: 206.4m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 1.04 img/sec | ETA: 205.3m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 1.02 img/sec | ETA: 205.0m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 1.01 img/sec | ETA: 203.7m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 1.00 img/sec | ETA: 201.4m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 1.00 img/sec | ETA: 197.5m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 1.00 img/sec | ETA: 193.3m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 1.00 img/sec | ETA: 189.7m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.99 img/sec | ETA: 187.1m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.98 img/sec | ETA: 185.2m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.97 img/sec | ETA: 183.3m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.95 img/sec | ETA: 181.6m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.94 img/sec | ETA: 179.5m | Active VRAM: 221.7 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.94 img/sec | ETA: 175.8m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.95 img/sec | ETA: 169.2m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.97 img/sec | ETA: 162.3m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.99 img/sec | ETA: 155.3m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 1.01 img/sec | ETA: 148.4m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 1.02 img/sec | ETA: 142.5m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 1.02 img/sec | ETA: 138.6m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 1.02 img/sec | ETA: 134.3m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 1.03 img/sec | ETA: 130.0m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 1.03 img/sec | ETA: 125.3m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 1.04 img/sec | ETA: 120.7m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 1.05 img/sec | ETA: 116.0m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 1.05 img/sec | ETA: 111.3m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 1.06 img/sec | ETA: 106.7m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 1.07 img/sec | ETA: 102.1m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 1.08 img/sec | ETA: 97.4m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 1.09 img/sec | ETA: 92.9m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 1.10 img/sec | ETA: 88.3m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.12 img/sec | ETA: 83.6m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.13 img/sec | ETA: 79.3m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.14 img/sec | ETA: 75.0m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.15 img/sec | ETA: 70.6m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.17 img/sec | ETA: 66.3m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.16 img/sec | ETA: 63.3m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.15 img/sec | ETA: 60.2m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.15 img/sec | ETA: 56.9m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.14 img/sec | ETA: 53.7m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.14 img/sec | ETA: 50.3m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.14 img/sec | ETA: 46.8m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.13 img/sec | ETA: 43.5m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.13 img/sec | ETA: 40.0m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.13 img/sec | ETA: 36.6m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.13 img/sec | ETA: 33.1m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.13 img/sec | ETA: 29.5m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.13 img/sec | ETA: 25.9m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.14 img/sec | ETA: 22.3m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.14 img/sec | ETA: 18.7m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.15 img/sec | ETA: 15.1m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.15 img/sec | ETA: 11.6m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.16 img/sec | ETA:  8.0m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.16 img/sec | ETA:  4.6m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.17 img/sec | ETA:  1.1m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.17 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Laughlin_DE_EDA_Full COMPLETE:
+   Overall ASR  : 80.38% (±0.55%)
+   Adult ASR    : 72.99% | Child ASR: 87.77%
+   Avg Queries  : 2488.7 ± 2157.6
+   L_inf / L2   : 0.0801 / 18.6461
+   Δ ASR vs Base: +60.90% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [12/14] STARTING VARIANT: Ablation_Bandit_UniformRandom
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.96 img/sec | ETA: 342.1m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.93 img/sec | ETA: 350.9m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.04 img/sec | ETA: 309.8m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.08 img/sec | ETA: 293.8m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.12 img/sec | ETA: 279.5m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.16 img/sec | ETA: 267.7m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.15 img/sec | ETA: 266.4m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.13 img/sec | ETA: 265.7m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.12 img/sec | ETA: 265.5m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.12 img/sec | ETA: 261.9m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.11 img/sec | ETA: 260.4m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.10 img/sec | ETA: 258.3m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.09 img/sec | ETA: 257.0m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.08 img/sec | ETA: 256.3m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.07 img/sec | ETA: 256.6m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.05 img/sec | ETA: 256.9m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.04 img/sec | ETA: 255.4m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.02 img/sec | ETA: 255.5m | Active VRAM: 221.1 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.00 img/sec | ETA: 256.1m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 0.99 img/sec | ETA: 255.9m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.98 img/sec | ETA: 255.2m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.96 img/sec | ETA: 254.7m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.95 img/sec | ETA: 253.9m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.94 img/sec | ETA: 253.2m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.93 img/sec | ETA: 251.1m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.92 img/sec | ETA: 249.2m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.92 img/sec | ETA: 245.0m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.92 img/sec | ETA: 240.1m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.91 img/sec | ETA: 237.8m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.91 img/sec | ETA: 235.7m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.89 img/sec | ETA: 234.6m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.88 img/sec | ETA: 232.2m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.88 img/sec | ETA: 229.2m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.88 img/sec | ETA: 224.9m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.88 img/sec | ETA: 220.3m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.88 img/sec | ETA: 216.2m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.87 img/sec | ETA: 213.0m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.86 img/sec | ETA: 210.4m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.85 img/sec | ETA: 207.7m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.84 img/sec | ETA: 205.2m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.84 img/sec | ETA: 202.4m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.83 img/sec | ETA: 198.1m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.85 img/sec | ETA: 190.5m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.86 img/sec | ETA: 182.8m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.88 img/sec | ETA: 174.9m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.89 img/sec | ETA: 167.0m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.91 img/sec | ETA: 160.4m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.91 img/sec | ETA: 155.9m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.91 img/sec | ETA: 151.0m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.91 img/sec | ETA: 146.0m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.92 img/sec | ETA: 140.8m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.92 img/sec | ETA: 135.6m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.93 img/sec | ETA: 130.3m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.94 img/sec | ETA: 125.0m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.95 img/sec | ETA: 119.8m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.95 img/sec | ETA: 114.6m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.96 img/sec | ETA: 109.4m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.97 img/sec | ETA: 104.3m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.98 img/sec | ETA: 99.1m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.99 img/sec | ETA: 93.9m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.00 img/sec | ETA: 89.0m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.01 img/sec | ETA: 84.2m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.03 img/sec | ETA: 79.3m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.04 img/sec | ETA: 74.4m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.03 img/sec | ETA: 71.0m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.03 img/sec | ETA: 67.4m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.02 img/sec | ETA: 63.8m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.02 img/sec | ETA: 60.1m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.02 img/sec | ETA: 56.3m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.02 img/sec | ETA: 52.5m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.01 img/sec | ETA: 48.7m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.01 img/sec | ETA: 44.8m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.01 img/sec | ETA: 41.0m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.01 img/sec | ETA: 37.0m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.01 img/sec | ETA: 33.0m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.01 img/sec | ETA: 29.0m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.01 img/sec | ETA: 25.0m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.02 img/sec | ETA: 20.9m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.02 img/sec | ETA: 16.9m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.03 img/sec | ETA: 12.9m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.04 img/sec | ETA:  9.0m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.04 img/sec | ETA:  5.1m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.04 img/sec | ETA:  1.3m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.04 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Bandit_UniformRandom COMPLETE:
+   Overall ASR  : 78.84% (±0.57%)
+   Adult ASR    : 71.13% | Child ASR: 86.55%
+   Avg Queries  : 2774.2 ± 2119.3
+   L_inf / L2   : 0.0801 / 19.6400
+   Δ ASR vs Base: +59.36% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [13/14] STARTING VARIANT: Ablation_Bandit_NoPhaseTransition
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.97 img/sec | ETA: 339.0m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.94 img/sec | ETA: 345.5m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.05 img/sec | ETA: 304.7m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.10 img/sec | ETA: 289.4m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.13 img/sec | ETA: 276.6m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.16 img/sec | ETA: 266.0m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.15 img/sec | ETA: 264.7m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.14 img/sec | ETA: 263.5m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.13 img/sec | ETA: 262.9m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.13 img/sec | ETA: 259.5m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.12 img/sec | ETA: 258.1m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.11 img/sec | ETA: 256.0m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.11 img/sec | ETA: 254.5m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.09 img/sec | ETA: 253.8m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.08 img/sec | ETA: 253.9m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.06 img/sec | ETA: 254.4m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.05 img/sec | ETA: 253.0m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.03 img/sec | ETA: 253.0m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.01 img/sec | ETA: 253.8m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.00 img/sec | ETA: 253.6m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.98 img/sec | ETA: 253.2m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.97 img/sec | ETA: 252.6m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.96 img/sec | ETA: 251.8m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.94 img/sec | ETA: 251.4m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.94 img/sec | ETA: 249.4m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.93 img/sec | ETA: 247.6m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.93 img/sec | ETA: 243.1m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.93 img/sec | ETA: 238.4m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.92 img/sec | ETA: 236.1m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.91 img/sec | ETA: 234.2m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.90 img/sec | ETA: 233.0m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.89 img/sec | ETA: 230.9m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.88 img/sec | ETA: 228.0m | Active VRAM: 221.6 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.88 img/sec | ETA: 223.6m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.88 img/sec | ETA: 219.1m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.88 img/sec | ETA: 215.1m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.87 img/sec | ETA: 211.9m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.87 img/sec | ETA: 209.3m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.86 img/sec | ETA: 206.6m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.85 img/sec | ETA: 204.1m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.84 img/sec | ETA: 201.3m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.84 img/sec | ETA: 197.1m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.85 img/sec | ETA: 189.6m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.87 img/sec | ETA: 181.9m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.88 img/sec | ETA: 174.1m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.90 img/sec | ETA: 166.3m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.91 img/sec | ETA: 159.7m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.91 img/sec | ETA: 155.2m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.91 img/sec | ETA: 150.4m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.92 img/sec | ETA: 145.5m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.92 img/sec | ETA: 140.3m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.93 img/sec | ETA: 135.1m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.93 img/sec | ETA: 129.8m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.94 img/sec | ETA: 124.6m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.95 img/sec | ETA: 119.4m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.96 img/sec | ETA: 114.2m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.97 img/sec | ETA: 109.0m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.98 img/sec | ETA: 103.9m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.99 img/sec | ETA: 98.8m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 1.00 img/sec | ETA: 93.6m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.01 img/sec | ETA: 88.7m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.02 img/sec | ETA: 83.9m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.03 img/sec | ETA: 79.0m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.04 img/sec | ETA: 74.2m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.04 img/sec | ETA: 70.8m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.03 img/sec | ETA: 67.2m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.03 img/sec | ETA: 63.5m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.02 img/sec | ETA: 59.9m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.02 img/sec | ETA: 56.1m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.02 img/sec | ETA: 52.3m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.02 img/sec | ETA: 48.5m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.02 img/sec | ETA: 44.6m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.01 img/sec | ETA: 40.8m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.01 img/sec | ETA: 36.9m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.01 img/sec | ETA: 32.9m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.02 img/sec | ETA: 28.9m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.02 img/sec | ETA: 24.9m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.02 img/sec | ETA: 20.8m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.03 img/sec | ETA: 16.9m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.03 img/sec | ETA: 12.9m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.04 img/sec | ETA:  9.0m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.04 img/sec | ETA:  5.1m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.05 img/sec | ETA:  1.3m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.05 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Ablation_Bandit_NoPhaseTransition COMPLETE:
+   Overall ASR  : 78.98% (±0.57%)
+   Adult ASR    : 71.35% | Child ASR: 86.60%
+   Avg Queries  : 2755.5 ± 2119.9
+   L_inf / L2   : 0.0801 / 19.7463
+   Δ ASR vs Base: +59.50% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+🚀 [14/14] STARTING VARIANT: Bandit_Physics_Full
+===============================================================================================
+   Progress:  240/20000 (  1.2%) | Speed: 0.96 img/sec | ETA: 341.9m | Active VRAM: 221.0 MB
+   Progress:  480/20000 (  2.4%) | Speed: 0.93 img/sec | ETA: 350.3m | Active VRAM: 221.0 MB
+   Progress:  720/20000 (  3.6%) | Speed: 1.04 img/sec | ETA: 309.4m | Active VRAM: 221.0 MB
+   Progress:  960/20000 (  4.8%) | Speed: 1.08 img/sec | ETA: 293.0m | Active VRAM: 221.0 MB
+   Progress: 1200/20000 (  6.0%) | Speed: 1.12 img/sec | ETA: 279.4m | Active VRAM: 221.0 MB
+   Progress: 1440/20000 (  7.2%) | Speed: 1.16 img/sec | ETA: 267.8m | Active VRAM: 221.0 MB
+   Progress: 1680/20000 (  8.4%) | Speed: 1.15 img/sec | ETA: 265.8m | Active VRAM: 221.0 MB
+   Progress: 1920/20000 (  9.6%) | Speed: 1.14 img/sec | ETA: 263.9m | Active VRAM: 221.0 MB
+   Progress: 2160/20000 ( 10.8%) | Speed: 1.13 img/sec | ETA: 262.8m | Active VRAM: 221.0 MB
+   Progress: 2400/20000 ( 12.0%) | Speed: 1.13 img/sec | ETA: 260.0m | Active VRAM: 221.0 MB
+   Progress: 2640/20000 ( 13.2%) | Speed: 1.12 img/sec | ETA: 258.6m | Active VRAM: 221.0 MB
+   Progress: 2880/20000 ( 14.4%) | Speed: 1.12 img/sec | ETA: 255.6m | Active VRAM: 221.0 MB
+   Progress: 3120/20000 ( 15.6%) | Speed: 1.11 img/sec | ETA: 254.0m | Active VRAM: 221.0 MB
+   Progress: 3360/20000 ( 16.8%) | Speed: 1.10 img/sec | ETA: 253.2m | Active VRAM: 221.0 MB
+   Progress: 3600/20000 ( 18.0%) | Speed: 1.08 img/sec | ETA: 253.8m | Active VRAM: 221.0 MB
+   Progress: 3840/20000 ( 19.2%) | Speed: 1.06 img/sec | ETA: 254.4m | Active VRAM: 221.0 MB
+   Progress: 4080/20000 ( 20.4%) | Speed: 1.05 img/sec | ETA: 252.9m | Active VRAM: 221.0 MB
+   Progress: 4320/20000 ( 21.6%) | Speed: 1.03 img/sec | ETA: 253.0m | Active VRAM: 221.0 MB
+   Progress: 4560/20000 ( 22.8%) | Speed: 1.01 img/sec | ETA: 254.3m | Active VRAM: 221.0 MB
+   Progress: 4800/20000 ( 24.0%) | Speed: 1.00 img/sec | ETA: 254.0m | Active VRAM: 221.0 MB
+   Progress: 5040/20000 ( 25.2%) | Speed: 0.98 img/sec | ETA: 253.5m | Active VRAM: 221.0 MB
+   Progress: 5280/20000 ( 26.4%) | Speed: 0.97 img/sec | ETA: 253.0m | Active VRAM: 221.0 MB
+   Progress: 5520/20000 ( 27.6%) | Speed: 0.96 img/sec | ETA: 252.2m | Active VRAM: 221.0 MB
+   Progress: 5760/20000 ( 28.8%) | Speed: 0.94 img/sec | ETA: 251.7m | Active VRAM: 221.0 MB
+   Progress: 6000/20000 ( 30.0%) | Speed: 0.93 img/sec | ETA: 249.7m | Active VRAM: 221.0 MB
+   Progress: 6240/20000 ( 31.2%) | Speed: 0.92 img/sec | ETA: 248.0m | Active VRAM: 221.0 MB
+   Progress: 6480/20000 ( 32.4%) | Speed: 0.93 img/sec | ETA: 243.5m | Active VRAM: 221.0 MB
+   Progress: 6720/20000 ( 33.6%) | Speed: 0.93 img/sec | ETA: 238.7m | Active VRAM: 221.0 MB
+   Progress: 6960/20000 ( 34.8%) | Speed: 0.92 img/sec | ETA: 236.4m | Active VRAM: 221.0 MB
+   Progress: 7200/20000 ( 36.0%) | Speed: 0.91 img/sec | ETA: 234.4m | Active VRAM: 221.0 MB
+   Progress: 7440/20000 ( 37.2%) | Speed: 0.90 img/sec | ETA: 233.3m | Active VRAM: 221.0 MB
+   Progress: 7680/20000 ( 38.4%) | Speed: 0.89 img/sec | ETA: 231.2m | Active VRAM: 221.0 MB
+   Progress: 7920/20000 ( 39.6%) | Speed: 0.88 img/sec | ETA: 228.2m | Active VRAM: 221.0 MB
+   Progress: 8160/20000 ( 40.8%) | Speed: 0.88 img/sec | ETA: 223.9m | Active VRAM: 221.0 MB
+   Progress: 8400/20000 ( 42.0%) | Speed: 0.88 img/sec | ETA: 219.4m | Active VRAM: 221.0 MB
+   Progress: 8640/20000 ( 43.2%) | Speed: 0.88 img/sec | ETA: 215.4m | Active VRAM: 221.0 MB
+   Progress: 8880/20000 ( 44.4%) | Speed: 0.87 img/sec | ETA: 212.3m | Active VRAM: 221.0 MB
+   Progress: 9120/20000 ( 45.6%) | Speed: 0.87 img/sec | ETA: 209.6m | Active VRAM: 221.0 MB
+   Progress: 9360/20000 ( 46.8%) | Speed: 0.86 img/sec | ETA: 207.0m | Active VRAM: 221.0 MB
+   Progress: 9600/20000 ( 48.0%) | Speed: 0.85 img/sec | ETA: 204.5m | Active VRAM: 221.0 MB
+   Progress: 9840/20000 ( 49.2%) | Speed: 0.84 img/sec | ETA: 201.8m | Active VRAM: 221.0 MB
+   Progress: 10080/20000 ( 50.4%) | Speed: 0.84 img/sec | ETA: 197.4m | Active VRAM: 221.0 MB
+   Progress: 10320/20000 ( 51.6%) | Speed: 0.85 img/sec | ETA: 190.0m | Active VRAM: 221.0 MB
+   Progress: 10560/20000 ( 52.8%) | Speed: 0.86 img/sec | ETA: 182.3m | Active VRAM: 221.0 MB
+   Progress: 10800/20000 ( 54.0%) | Speed: 0.88 img/sec | ETA: 174.5m | Active VRAM: 221.0 MB
+   Progress: 11040/20000 ( 55.2%) | Speed: 0.90 img/sec | ETA: 166.6m | Active VRAM: 221.0 MB
+   Progress: 11280/20000 ( 56.4%) | Speed: 0.91 img/sec | ETA: 160.0m | Active VRAM: 221.0 MB
+   Progress: 11520/20000 ( 57.6%) | Speed: 0.91 img/sec | ETA: 155.5m | Active VRAM: 221.0 MB
+   Progress: 11760/20000 ( 58.8%) | Speed: 0.91 img/sec | ETA: 150.7m | Active VRAM: 221.0 MB
+   Progress: 12000/20000 ( 60.0%) | Speed: 0.91 img/sec | ETA: 145.8m | Active VRAM: 221.0 MB
+   Progress: 12240/20000 ( 61.2%) | Speed: 0.92 img/sec | ETA: 140.5m | Active VRAM: 221.0 MB
+   Progress: 12480/20000 ( 62.4%) | Speed: 0.93 img/sec | ETA: 135.3m | Active VRAM: 221.0 MB
+   Progress: 12720/20000 ( 63.6%) | Speed: 0.93 img/sec | ETA: 130.1m | Active VRAM: 221.0 MB
+   Progress: 12960/20000 ( 64.8%) | Speed: 0.94 img/sec | ETA: 124.8m | Active VRAM: 221.0 MB
+   Progress: 13200/20000 ( 66.0%) | Speed: 0.95 img/sec | ETA: 119.7m | Active VRAM: 221.0 MB
+   Progress: 13440/20000 ( 67.2%) | Speed: 0.96 img/sec | ETA: 114.5m | Active VRAM: 221.0 MB
+   Progress: 13680/20000 ( 68.4%) | Speed: 0.96 img/sec | ETA: 109.3m | Active VRAM: 221.0 MB
+   Progress: 13920/20000 ( 69.6%) | Speed: 0.97 img/sec | ETA: 104.1m | Active VRAM: 221.0 MB
+   Progress: 14160/20000 ( 70.8%) | Speed: 0.98 img/sec | ETA: 99.0m | Active VRAM: 221.0 MB
+   Progress: 14400/20000 ( 72.0%) | Speed: 0.99 img/sec | ETA: 93.8m | Active VRAM: 221.0 MB
+   Progress: 14640/20000 ( 73.2%) | Speed: 1.00 img/sec | ETA: 88.9m | Active VRAM: 221.0 MB
+   Progress: 14880/20000 ( 74.4%) | Speed: 1.01 img/sec | ETA: 84.1m | Active VRAM: 221.0 MB
+   Progress: 15120/20000 ( 75.6%) | Speed: 1.03 img/sec | ETA: 79.2m | Active VRAM: 221.0 MB
+   Progress: 15360/20000 ( 76.8%) | Speed: 1.04 img/sec | ETA: 74.3m | Active VRAM: 221.0 MB
+   Progress: 15600/20000 ( 78.0%) | Speed: 1.03 img/sec | ETA: 70.9m | Active VRAM: 221.0 MB
+   Progress: 15840/20000 ( 79.2%) | Speed: 1.03 img/sec | ETA: 67.4m | Active VRAM: 221.0 MB
+   Progress: 16080/20000 ( 80.4%) | Speed: 1.03 img/sec | ETA: 63.7m | Active VRAM: 221.0 MB
+   Progress: 16320/20000 ( 81.6%) | Speed: 1.02 img/sec | ETA: 60.1m | Active VRAM: 221.0 MB
+   Progress: 16560/20000 ( 82.8%) | Speed: 1.02 img/sec | ETA: 56.3m | Active VRAM: 221.0 MB
+   Progress: 16800/20000 ( 84.0%) | Speed: 1.02 img/sec | ETA: 52.4m | Active VRAM: 221.0 MB
+   Progress: 17040/20000 ( 85.2%) | Speed: 1.01 img/sec | ETA: 48.7m | Active VRAM: 221.0 MB
+   Progress: 17280/20000 ( 86.4%) | Speed: 1.01 img/sec | ETA: 44.7m | Active VRAM: 221.0 MB
+   Progress: 17520/20000 ( 87.6%) | Speed: 1.01 img/sec | ETA: 40.9m | Active VRAM: 221.0 MB
+   Progress: 17760/20000 ( 88.8%) | Speed: 1.01 img/sec | ETA: 36.9m | Active VRAM: 221.0 MB
+   Progress: 18000/20000 ( 90.0%) | Speed: 1.01 img/sec | ETA: 33.0m | Active VRAM: 221.0 MB
+   Progress: 18240/20000 ( 91.2%) | Speed: 1.01 img/sec | ETA: 28.9m | Active VRAM: 221.0 MB
+   Progress: 18480/20000 ( 92.4%) | Speed: 1.02 img/sec | ETA: 24.9m | Active VRAM: 221.0 MB
+   Progress: 18720/20000 ( 93.6%) | Speed: 1.02 img/sec | ETA: 20.9m | Active VRAM: 221.0 MB
+   Progress: 18960/20000 ( 94.8%) | Speed: 1.03 img/sec | ETA: 16.9m | Active VRAM: 221.0 MB
+   Progress: 19200/20000 ( 96.0%) | Speed: 1.03 img/sec | ETA: 12.9m | Active VRAM: 221.0 MB
+   Progress: 19440/20000 ( 97.2%) | Speed: 1.04 img/sec | ETA:  9.0m | Active VRAM: 221.0 MB
+   Progress: 19680/20000 ( 98.4%) | Speed: 1.04 img/sec | ETA:  5.1m | Active VRAM: 221.0 MB
+   Progress: 19920/20000 ( 99.6%) | Speed: 1.04 img/sec | ETA:  1.3m | Active VRAM: 221.0 MB
+   Progress: 20000/20000 (100.0%) | Speed: 1.04 img/sec | ETA:  0.0m | Active VRAM: 207.3 MB
+
+📊 Bandit_Physics_Full COMPLETE:
+   Overall ASR  : 78.71% (±0.57%)
+   Adult ASR    : 71.04% | Child ASR: 86.39%
+   Avg Queries  : 2752.2 ± 2121.1
+   L_inf / L2   : 0.0801 / 19.6987
+   Δ ASR vs Base: +59.23% (*** p=0.00e+00)
+-----------------------------------------------------------------------------------------------
+
+===============================================================================================
+🏆 GENERATING PUBLICATION ARTIFACTS (CSV, LaTeX, Markdown)
+===============================================================================================
+📊 Exported publication CSV: 'ablation_results_20k.csv'
+📑 Exported publication LaTeX table: 'ablation_latex_table_20k.tex'
+📝 Exported Markdown report: 'ablation_summary_20k.md'
+✅ All ablation runs and deliverables successfully generated!
+
