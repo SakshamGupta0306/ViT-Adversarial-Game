@@ -1,0 +1,34 @@
+nohup: ignoring input
+================================================================================
+📈 PHASE 2: EPSILON SWEEP (ROBUSTNESS BREAKDOWN CURVE)
+================================================================================
+Epsilons Evaluated: [0.04, 0.08, 0.12]
+Sample Count      : 1000 (Balanced 50/50)
+--------------------------------------------------------------------------------
+   [Bandit_Physics      ] eps=0.04 : Clean Acc=98.9% | Adv Acc=94.5% | ASR=4.4%
+   [Bandit_Physics      ] eps=0.08 : Clean Acc=98.9% | Adv Acc=86.4% | ASR=12.6%
+   [Bandit_Physics      ] eps=0.12 : Clean Acc=98.9% | Adv Acc=80.2% | ASR=18.9%
+   [Laughlin_QPSO       ] eps=0.04 : Clean Acc=98.7% | Adv Acc=98.3% | ASR=0.4%
+   [Laughlin_QPSO       ] eps=0.08 : Clean Acc=98.7% | Adv Acc=96.9% | ASR=1.8%
+   [Laughlin_QPSO       ] eps=0.12 : Clean Acc=98.7% | Adv Acc=95.8% | ASR=2.9%
+   [Laughlin_DE_EDA     ] eps=0.04 : Clean Acc=98.7% | Adv Acc=97.8% | ASR=0.9%
+   [Laughlin_DE_EDA     ] eps=0.08 : Clean Acc=98.7% | Adv Acc=96.2% | ASR=2.5%
+   [Laughlin_DE_EDA     ] eps=0.12 : Clean Acc=98.7% | Adv Acc=95.1% | ASR=3.6%
+   [Vanilla_QPSO        ] eps=0.04 : Clean Acc=98.1% | Adv Acc=53.1% | ASR=45.9%
+   [Vanilla_QPSO        ] eps=0.08 : Clean Acc=98.1% | Adv Acc=31.7% | ASR=67.7%
+   [Vanilla_QPSO        ] eps=0.12 : Clean Acc=98.1% | Adv Acc=21.3% | ASR=78.3%
+   [Hybrid_Delta        ] eps=0.04 : Clean Acc=98.6% | Adv Acc=53.5% | ASR=45.7%
+   [Hybrid_Delta        ] eps=0.08 : Clean Acc=98.6% | Adv Acc=26.1% | ASR=73.5%
+   [Hybrid_Delta        ] eps=0.12 : Clean Acc=98.6% | Adv Acc=16.0% | ASR=83.8%
+   [FGSM_PGD            ] eps=0.04 : Clean Acc=96.3% | Adv Acc=55.2% | ASR=42.7%
+   [FGSM_PGD            ] eps=0.08 : Clean Acc=96.3% | Adv Acc=55.2% | ASR=42.7%
+   [FGSM_PGD            ] eps=0.12 : Clean Acc=96.3% | Adv Acc=55.2% | ASR=42.7%
+   [Exceptional_Poly_Game] eps=0.04 : Clean Acc=83.7% | Adv Acc=69.6% | ASR=16.8%
+   [Exceptional_Poly_Game] eps=0.08 : Clean Acc=83.7% | Adv Acc=61.2% | ASR=26.9%
+   [Exceptional_Poly_Game] eps=0.12 : Clean Acc=83.7% | Adv Acc=57.6% | ASR=31.2%
+   [SUSY                ] eps=0.04 : Clean Acc=82.7% | Adv Acc=69.7% | ASR=15.7%
+   [SUSY                ] eps=0.08 : Clean Acc=82.7% | Adv Acc=60.4% | ASR=27.0%
+   [SUSY                ] eps=0.12 : Clean Acc=82.7% | Adv Acc=58.2% | ASR=29.6%
+
+✅ Epsilon sweep results saved to: results/epsilon_sweep_results.csv
+

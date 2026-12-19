@@ -1,0 +1,170 @@
+nohup: ignoring input
+================================================================================
+🎯 PHASE 1: 8x8 CROSS-ENGINE ROBUSTNESS MATRIX BENCHMARK
+================================================================================
+Models Directory    : ./robust_models_20k
+Test Set Directory  : ./held_out_test_dataset
+Batch Size          : 16
+Checkpoint File     : results/robust_benchmark_checkpoint.json
+Output Matrix CSV   : results/robust_benchmark_8x8_matrix.csv
+--------------------------------------------------------------------------------
+Loaded 5000 evaluation images across classes: ['adult', 'child']
+
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Bandit_Physics]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Bandit_Physics vs Bandit_Physics]: Clean Acc = 98.34% | Adv Acc = 90.08% | ASR = 8.40% (2942.6s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Bandit_Physics vs Laughlin_QPSO]: Clean Acc = 98.34% | Adv Acc = 97.14% | ASR = 1.22% (2907.2s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Bandit_Physics vs Laughlin_DE_EDA]: Clean Acc = 98.34% | Adv Acc = 97.24% | ASR = 1.12% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Bandit_Physics vs Vanilla_QPSO]: Clean Acc = 98.34% | Adv Acc = 25.64% | ASR = 73.93% (2822.5s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Bandit_Physics vs Hybrid_Delta]: Clean Acc = 98.34% | Adv Acc = 25.52% | ASR = 74.05% (2846.1s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Bandit_Physics vs FGSM_PGD]: Clean Acc = 98.34% | Adv Acc = 0.38% | ASR = 99.61% (240.6s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Bandit_Physics vs Exceptional_Poly_Game]: Clean Acc = 98.34% | Adv Acc = 0.00% | ASR = 100.00% (350.3s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Bandit_Physics vs SUSY]: Clean Acc = 98.34% | Adv Acc = 0.00% | ASR = 100.00% (348.3s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Laughlin_QPSO]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Laughlin_QPSO vs Bandit_Physics]: Clean Acc = 98.34% | Adv Acc = 85.10% | ASR = 13.46% (2914.3s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Laughlin_QPSO vs Laughlin_QPSO]: Clean Acc = 98.34% | Adv Acc = 96.90% | ASR = 1.46% (2905.6s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Laughlin_QPSO vs Laughlin_DE_EDA]: Clean Acc = 98.34% | Adv Acc = 97.08% | ASR = 1.28% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Laughlin_QPSO vs Vanilla_QPSO]: Clean Acc = 98.34% | Adv Acc = 12.02% | ASR = 87.78% (2747.7s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Laughlin_QPSO vs Hybrid_Delta]: Clean Acc = 98.34% | Adv Acc = 11.84% | ASR = 87.96% (2746.6s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Laughlin_QPSO vs FGSM_PGD]: Clean Acc = 98.34% | Adv Acc = 0.14% | ASR = 99.86% (234.3s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Laughlin_QPSO vs Exceptional_Poly_Game]: Clean Acc = 98.34% | Adv Acc = 0.00% | ASR = 100.00% (343.8s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Laughlin_QPSO vs SUSY]: Clean Acc = 98.34% | Adv Acc = 0.00% | ASR = 100.00% (344.0s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Laughlin_DE_EDA]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Laughlin_DE_EDA vs Bandit_Physics]: Clean Acc = 98.52% | Adv Acc = 86.00% | ASR = 12.71% (2906.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Laughlin_DE_EDA vs Laughlin_QPSO]: Clean Acc = 98.52% | Adv Acc = 97.00% | ASR = 1.54% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Laughlin_DE_EDA vs Laughlin_DE_EDA]: Clean Acc = 98.52% | Adv Acc = 96.96% | ASR = 1.58% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Laughlin_DE_EDA vs Vanilla_QPSO]: Clean Acc = 98.52% | Adv Acc = 17.12% | ASR = 82.62% (2774.6s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Laughlin_DE_EDA vs Hybrid_Delta]: Clean Acc = 98.52% | Adv Acc = 16.86% | ASR = 82.89% (2754.3s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Laughlin_DE_EDA vs FGSM_PGD]: Clean Acc = 98.52% | Adv Acc = 0.00% | ASR = 100.00% (234.5s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Laughlin_DE_EDA vs Exceptional_Poly_Game]: Clean Acc = 98.52% | Adv Acc = 0.00% | ASR = 100.00% (341.9s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Laughlin_DE_EDA vs SUSY]: Clean Acc = 98.52% | Adv Acc = 0.00% | ASR = 100.00% (343.9s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Vanilla_QPSO]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Vanilla_QPSO vs Bandit_Physics]: Clean Acc = 98.18% | Adv Acc = 93.58% | ASR = 4.69% (2906.2s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Vanilla_QPSO vs Laughlin_QPSO]: Clean Acc = 98.18% | Adv Acc = 97.38% | ASR = 0.81% (2905.6s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Vanilla_QPSO vs Laughlin_DE_EDA]: Clean Acc = 98.18% | Adv Acc = 97.40% | ASR = 0.79% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Vanilla_QPSO vs Vanilla_QPSO]: Clean Acc = 98.18% | Adv Acc = 37.30% | ASR = 62.01% (2877.6s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Vanilla_QPSO vs Hybrid_Delta]: Clean Acc = 98.18% | Adv Acc = 37.24% | ASR = 62.07% (2884.8s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Vanilla_QPSO vs FGSM_PGD]: Clean Acc = 98.18% | Adv Acc = 0.82% | ASR = 99.16% (234.8s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Vanilla_QPSO vs Exceptional_Poly_Game]: Clean Acc = 98.18% | Adv Acc = 0.12% | ASR = 99.88% (344.7s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Vanilla_QPSO vs SUSY]: Clean Acc = 98.18% | Adv Acc = 0.08% | ASR = 99.92% (343.9s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Hybrid_Delta]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Hybrid_Delta vs Bandit_Physics]: Clean Acc = 98.06% | Adv Acc = 94.40% | ASR = 3.73% (2906.9s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Hybrid_Delta vs Laughlin_QPSO]: Clean Acc = 98.06% | Adv Acc = 97.18% | ASR = 0.90% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Hybrid_Delta vs Laughlin_DE_EDA]: Clean Acc = 98.06% | Adv Acc = 97.20% | ASR = 0.88% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Hybrid_Delta vs Vanilla_QPSO]: Clean Acc = 98.06% | Adv Acc = 32.26% | ASR = 67.10% (2852.9s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Hybrid_Delta vs Hybrid_Delta]: Clean Acc = 98.06% | Adv Acc = 32.34% | ASR = 67.02% (2869.7s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Hybrid_Delta vs FGSM_PGD]: Clean Acc = 98.06% | Adv Acc = 0.16% | ASR = 99.84% (235.2s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Hybrid_Delta vs Exceptional_Poly_Game]: Clean Acc = 98.06% | Adv Acc = 0.00% | ASR = 100.00% (344.5s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Hybrid_Delta vs SUSY]: Clean Acc = 98.06% | Adv Acc = 0.00% | ASR = 100.00% (346.2s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [FGSM_PGD]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [FGSM_PGD vs Bandit_Physics]: Clean Acc = 97.50% | Adv Acc = 56.06% | ASR = 42.50% (2906.7s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [FGSM_PGD vs Laughlin_QPSO]: Clean Acc = 97.50% | Adv Acc = 59.52% | ASR = 38.95% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [FGSM_PGD vs Laughlin_DE_EDA]: Clean Acc = 97.50% | Adv Acc = 59.56% | ASR = 38.91% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [FGSM_PGD vs Vanilla_QPSO]: Clean Acc = 97.50% | Adv Acc = 59.10% | ASR = 39.38% (2905.4s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...

@@ -1,0 +1,155 @@
+nohup: ignoring input
+================================================================================
+🎯 PHASE 1: 8x8 CROSS-ENGINE ROBUSTNESS MATRIX BENCHMARK
+================================================================================
+Models Directory    : ./robust_models_20k
+Test Set Directory  : ./held_out_test_dataset
+Batch Size          : 16
+Checkpoint File     : results/robust_benchmark_checkpoint.json
+Output Matrix CSV   : results/robust_benchmark_8x8_matrix.csv
+--------------------------------------------------------------------------------
+Loaded 5000 evaluation images across classes: ['adult', 'child']
+
+📂 Loaded existing checkpoint: 44 / 64 pairs already completed.
+
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Bandit_Physics]
+======================================================================
+   ⏭️ Skipping Pair [Bandit_Physics vs Bandit_Physics] (Already in checkpoint: Adv Acc = 90.08%)
+   ⏭️ Skipping Pair [Bandit_Physics vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 97.14%)
+   ⏭️ Skipping Pair [Bandit_Physics vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 97.24%)
+   ⏭️ Skipping Pair [Bandit_Physics vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 25.64%)
+   ⏭️ Skipping Pair [Bandit_Physics vs Hybrid_Delta] (Already in checkpoint: Adv Acc = 25.52%)
+   ⏭️ Skipping Pair [Bandit_Physics vs FGSM_PGD] (Already in checkpoint: Adv Acc = 0.38%)
+   ⏭️ Skipping Pair [Bandit_Physics vs Exceptional_Poly_Game] (Already in checkpoint: Adv Acc = 0.00%)
+   ⏭️ Skipping Pair [Bandit_Physics vs SUSY] (Already in checkpoint: Adv Acc = 0.00%)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Laughlin_QPSO]
+======================================================================
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Bandit_Physics] (Already in checkpoint: Adv Acc = 85.10%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 96.90%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 97.08%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 12.02%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Hybrid_Delta] (Already in checkpoint: Adv Acc = 11.84%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs FGSM_PGD] (Already in checkpoint: Adv Acc = 0.14%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs Exceptional_Poly_Game] (Already in checkpoint: Adv Acc = 0.00%)
+   ⏭️ Skipping Pair [Laughlin_QPSO vs SUSY] (Already in checkpoint: Adv Acc = 0.00%)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Laughlin_DE_EDA]
+======================================================================
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Bandit_Physics] (Already in checkpoint: Adv Acc = 86.00%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 97.00%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 96.96%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 17.12%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Hybrid_Delta] (Already in checkpoint: Adv Acc = 16.86%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs FGSM_PGD] (Already in checkpoint: Adv Acc = 0.00%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs Exceptional_Poly_Game] (Already in checkpoint: Adv Acc = 0.00%)
+   ⏭️ Skipping Pair [Laughlin_DE_EDA vs SUSY] (Already in checkpoint: Adv Acc = 0.00%)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Vanilla_QPSO]
+======================================================================
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Bandit_Physics] (Already in checkpoint: Adv Acc = 93.58%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 97.38%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 97.40%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 37.30%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Hybrid_Delta] (Already in checkpoint: Adv Acc = 37.24%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs FGSM_PGD] (Already in checkpoint: Adv Acc = 0.82%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs Exceptional_Poly_Game] (Already in checkpoint: Adv Acc = 0.12%)
+   ⏭️ Skipping Pair [Vanilla_QPSO vs SUSY] (Already in checkpoint: Adv Acc = 0.08%)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Hybrid_Delta]
+======================================================================
+   ⏭️ Skipping Pair [Hybrid_Delta vs Bandit_Physics] (Already in checkpoint: Adv Acc = 94.40%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 97.18%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 97.20%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 32.26%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs Hybrid_Delta] (Already in checkpoint: Adv Acc = 32.34%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs FGSM_PGD] (Already in checkpoint: Adv Acc = 0.16%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs Exceptional_Poly_Game] (Already in checkpoint: Adv Acc = 0.00%)
+   ⏭️ Skipping Pair [Hybrid_Delta vs SUSY] (Already in checkpoint: Adv Acc = 0.00%)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [FGSM_PGD]
+======================================================================
+   ⏭️ Skipping Pair [FGSM_PGD vs Bandit_Physics] (Already in checkpoint: Adv Acc = 56.06%)
+   ⏭️ Skipping Pair [FGSM_PGD vs Laughlin_QPSO] (Already in checkpoint: Adv Acc = 59.52%)
+   ⏭️ Skipping Pair [FGSM_PGD vs Laughlin_DE_EDA] (Already in checkpoint: Adv Acc = 59.56%)
+   ⏭️ Skipping Pair [FGSM_PGD vs Vanilla_QPSO] (Already in checkpoint: Adv Acc = 59.10%)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [FGSM_PGD vs Hybrid_Delta]: Clean Acc = 97.50% | Adv Acc = 59.06% | ASR = 39.43% (7958.5s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [FGSM_PGD vs FGSM_PGD]: Clean Acc = 97.50% | Adv Acc = 56.44% | ASR = 42.11% (636.1s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [FGSM_PGD vs Exceptional_Poly_Game]: Clean Acc = 97.50% | Adv Acc = 48.86% | ASR = 49.89% (927.0s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [FGSM_PGD vs SUSY]: Clean Acc = 97.50% | Adv Acc = 48.58% | ASR = 50.17% (937.5s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [Exceptional_Poly_Game]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [Exceptional_Poly_Game vs Bandit_Physics]: Clean Acc = 81.66% | Adv Acc = 75.94% | ASR = 7.00% (7068.4s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [Exceptional_Poly_Game vs Laughlin_QPSO]: Clean Acc = 81.66% | Adv Acc = 78.76% | ASR = 3.55% (5221.1s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [Exceptional_Poly_Game vs Laughlin_DE_EDA]: Clean Acc = 81.66% | Adv Acc = 78.80% | ASR = 3.50% (2908.7s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [Exceptional_Poly_Game vs Vanilla_QPSO]: Clean Acc = 81.66% | Adv Acc = 54.64% | ASR = 33.09% (2908.3s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [Exceptional_Poly_Game vs Hybrid_Delta]: Clean Acc = 81.66% | Adv Acc = 54.84% | ASR = 32.84% (2901.7s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [Exceptional_Poly_Game vs FGSM_PGD]: Clean Acc = 81.66% | Adv Acc = 71.42% | ASR = 12.54% (235.7s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [Exceptional_Poly_Game vs Exceptional_Poly_Game]: Clean Acc = 81.66% | Adv Acc = 59.66% | ASR = 26.94% (345.0s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [Exceptional_Poly_Game vs SUSY]: Clean Acc = 81.66% | Adv Acc = 59.68% | ASR = 26.92% (343.8s)
+
+======================================================================
+🛡️  EVALUATING DEFENDING ROBUST MODEL: [SUSY]
+======================================================================
+
+   ⚔️  Attacking with Engine: [Bandit_Physics] ...
+   ✅ Done [SUSY vs Bandit_Physics]: Clean Acc = 81.08% | Adv Acc = 75.62% | ASR = 6.73% (2907.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_QPSO] ...
+   ✅ Done [SUSY vs Laughlin_QPSO]: Clean Acc = 81.08% | Adv Acc = 78.48% | ASR = 3.21% (2905.5s)
+
+   ⚔️  Attacking with Engine: [Laughlin_DE_EDA] ...
+   ✅ Done [SUSY vs Laughlin_DE_EDA]: Clean Acc = 81.08% | Adv Acc = 78.42% | ASR = 3.28% (2907.1s)
+
+   ⚔️  Attacking with Engine: [Vanilla_QPSO] ...
+   ✅ Done [SUSY vs Vanilla_QPSO]: Clean Acc = 81.08% | Adv Acc = 54.14% | ASR = 33.23% (2908.3s)
+
+   ⚔️  Attacking with Engine: [Hybrid_Delta] ...
+   ✅ Done [SUSY vs Hybrid_Delta]: Clean Acc = 81.08% | Adv Acc = 53.60% | ASR = 33.89% (2916.2s)
+
+   ⚔️  Attacking with Engine: [FGSM_PGD] ...
+   ✅ Done [SUSY vs FGSM_PGD]: Clean Acc = 81.08% | Adv Acc = 71.16% | ASR = 12.23% (234.6s)
+
+   ⚔️  Attacking with Engine: [Exceptional_Poly_Game] ...
+   ✅ Done [SUSY vs Exceptional_Poly_Game]: Clean Acc = 81.08% | Adv Acc = 59.66% | ASR = 26.42% (344.9s)
+
+   ⚔️  Attacking with Engine: [SUSY] ...
+   ✅ Done [SUSY vs SUSY]: Clean Acc = 81.08% | Adv Acc = 59.58% | ASR = 26.52% (344.5s)
+
+📊 8x8 Generalization Matrix saved to: results/robust_benchmark_8x8_matrix.csv
+📊 Self-Defense Summary saved to: results/self_defense_summary.csv
+================================================================================
+

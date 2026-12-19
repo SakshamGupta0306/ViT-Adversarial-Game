@@ -1,0 +1,41 @@
+nohup: ignoring input
+================================================================================
+📊 PHASE 3: MULTI-SEED & CROSS-SPLIT STATISTICAL SIGNIFICANCE
+================================================================================
+Seeds Evaluated : [42, 123, 7]
+Samples / Seed  : 1000
+--------------------------------------------------------------------------------
+
+🌱 Evaluating Random Seed: [42] ...
+   [Bandit_Physics      ] Seed 42: Adv Acc = 85.50%
+   [Laughlin_QPSO       ] Seed 42: Adv Acc = 96.80%
+   [Laughlin_DE_EDA     ] Seed 42: Adv Acc = 96.30%
+   [Vanilla_QPSO        ] Seed 42: Adv Acc = 30.50%
+   [Hybrid_Delta        ] Seed 42: Adv Acc = 26.70%
+   [FGSM_PGD            ] Seed 42: Adv Acc = 55.20%
+   [Exceptional_Poly_Game] Seed 42: Adv Acc = 61.10%
+   [SUSY                ] Seed 42: Adv Acc = 60.30%
+
+🌱 Evaluating Random Seed: [123] ...
+   [Bandit_Physics      ] Seed 123: Adv Acc = 84.60%
+   [Laughlin_QPSO       ] Seed 123: Adv Acc = 96.70%
+   [Laughlin_DE_EDA     ] Seed 123: Adv Acc = 96.30%
+   [Vanilla_QPSO        ] Seed 123: Adv Acc = 30.20%
+   [Hybrid_Delta        ] Seed 123: Adv Acc = 26.40%
+   [FGSM_PGD            ] Seed 123: Adv Acc = 55.20%
+   [Exceptional_Poly_Game] Seed 123: Adv Acc = 61.10%
+   [SUSY                ] Seed 123: Adv Acc = 60.40%
+
+🌱 Evaluating Random Seed: [7] ...
+   [Bandit_Physics      ] Seed 7: Adv Acc = 84.70%
+   [Laughlin_QPSO       ] Seed 7: Adv Acc = 96.60%
+   [Laughlin_DE_EDA     ] Seed 7: Adv Acc = 96.10%
+   [Vanilla_QPSO        ] Seed 7: Adv Acc = 30.60%
+   [Hybrid_Delta        ] Seed 7: Adv Acc = 26.10%
+   [FGSM_PGD            ] Seed 7: Adv Acc = 55.20%
+   [Exceptional_Poly_Game] Seed 7: Adv Acc = 61.30%
+   [SUSY                ] Seed 7: Adv Acc = 60.70%
+
+📊 Statistical records saved to: results/statistical_tests.json
+📊 LaTeX table saved to: results/significance_table.tex
+
